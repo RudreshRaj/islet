@@ -1,0 +1,629 @@
+<Window x:Class="Islet.App.Taskbar.TaskbarWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:Islet.App"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ShowActivated="False"
+        SizeToContent="Width"
+        Height="52"
+        Background="Transparent"
+        UseLayoutRounding="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        Foreground="#F2FFFFFF">
+  <WindowChrome.WindowChrome>
+    <WindowChrome GlassFrameThickness="-1" CaptionHeight="0" ResizeBorderThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <FontFamily x:Key="Glyphs">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <SolidColorBrush x:Key="Hover" Color="#1CFFFFFF" />
+    <SolidColorBrush x:Key="Pressed" Color="#10FFFFFF" />
+    <SolidColorBrush x:Key="Dim" Color="#B3FFFFFF" />
+
+    <Style x:Key="BarButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Margin" Value="1,0" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="14" Padding="{TemplateBinding Padding}">
+              <ContentPresenter x:Name="Content" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <ContentPresenter.RenderTransform>
+                  <ScaleTransform />
+                </ContentPresenter.RenderTransform>
+              </ContentPresenter>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Chrome" Property="Background" Value="{StaticResource Hover}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Chrome" Property="Background" Value="{StaticResource Pressed}" />
+                <Setter TargetName="Content" Property="RenderTransform">
+                  <Setter.Value>
+                    <ScaleTransform ScaleX="0.88" ScaleY="0.88" />
+                  </Setter.Value>
+                </Setter>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="TrayCell" TargetType="Border">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{StaticResource Hover}" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style TargetType="ContextMenu">
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+      <Setter Property="HasDropShadow" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ContextMenu">
+            <Border Background="#F2202026" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="10" Padding="4">
+              <StackPanel IsItemsHost="True" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="MenuItem">
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="MenuItem">
+            <Border x:Name="Row" Background="Transparent" CornerRadius="6" Padding="12,7" MinWidth="200">
+              <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#1FFFFFFF" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Separator">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Separator">
+            <Border Height="1" Margin="8,4" Background="#22FFFFFF" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+      <Setter Property="HasDropShadow" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToolTip">
+            <Border Background="#F2202026" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,6">
+              <ContentPresenter TextElement.FontSize="12" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <SolidColorBrush x:Key="Accent" Color="#FF5CC8FF" />
+    <SolidColorBrush x:Key="FlyoutBack" Color="#F51B1B21" />
+
+    <Style x:Key="Flyout" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource FlyoutBack}" />
+      <Setter Property="BorderBrush" Value="#2EFFFFFF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="20" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style x:Key="JumpRow" TargetType="Button">
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Row" Background="Transparent" CornerRadius="10" Padding="10,0">
+              <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{StaticResource Hover}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{StaticResource Pressed}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Tile" TargetType="Button">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="Height" Value="68" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="14" />
+              <Border x:Name="Shine" Background="#1AFFFFFF" CornerRadius="14" Visibility="Collapsed" />
+              <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Shine" Property="Visibility" Value="Visible" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="MinWidth" Value="6" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border x:Name="Bar" Background="#40FFFFFF" CornerRadius="3" />
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="Bar" Property="Background" Value="#70FFFFFF" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Level" TargetType="Slider">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="100" />
+      <Setter Property="IsMoveToPointEnabled" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Height="20" Background="Transparent">
+              <Border Height="4" CornerRadius="2" Background="#2EFFFFFF" VerticalAlignment="Center" />
+              <Track x:Name="PART_Track" VerticalAlignment="Center">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Focusable="False" Command="Slider.DecreaseLarge">
+                    <RepeatButton.Template>
+                      <ControlTemplate TargetType="RepeatButton">
+                        <Border Height="4" CornerRadius="2" Background="{StaticResource Accent}" />
+                      </ControlTemplate>
+                    </RepeatButton.Template>
+                  </RepeatButton>
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Focusable="False" Command="Slider.IncreaseLarge">
+                    <RepeatButton.Template>
+                      <ControlTemplate TargetType="RepeatButton">
+                        <Border Background="Transparent" />
+                      </ControlTemplate>
+                    </RepeatButton.Template>
+                  </RepeatButton>
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb Focusable="False">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Grid Width="18" Height="18" Background="Transparent">
+                          <Ellipse Fill="#FF2A2A31" />
+                          <Ellipse Width="10" Height="10" Fill="{StaticResource Accent}" />
+                        </Grid>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border x:Name="Pill" CornerRadius="20" Background="#6614141A" BorderBrush="#29FFFFFF" BorderThickness="1" Padding="6,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Button Style="{StaticResource BarButton}" Width="44" ToolTip="{x:Static app:Strings.Taskbar_Start}" Click="OnStart">
+        <Viewbox Width="20" Height="20">
+          <Canvas Width="20" Height="20">
+            <Ellipse Canvas.Left="1" Canvas.Top="1" Width="7" Height="7" Fill="#FF5CC8FF" />
+            <Ellipse Canvas.Left="12" Canvas.Top="1" Width="7" Height="7" Fill="#FF8E8CFF" />
+            <Ellipse Canvas.Left="1" Canvas.Top="12" Width="7" Height="7" Fill="#FF8E8CFF" />
+            <Ellipse Canvas.Left="12" Canvas.Top="12" Width="7" Height="7" Fill="#FF5CC8FF" />
+          </Canvas>
+        </Viewbox>
+      </Button>
+      <Button Style="{StaticResource BarButton}" Width="44" ToolTip="{x:Static app:Strings.Taskbar_Search}" Click="OnSearch">
+        <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="16" Text="&#xE721;" />
+      </Button>
+      <Button Style="{StaticResource BarButton}" Width="44" ToolTip="{x:Static app:Strings.Taskbar_TaskView}" Click="OnTaskView">
+        <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="16" Text="&#xE7C4;" />
+      </Button>
+
+      <ItemsControl x:Name="Tasks" Focusable="False">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Button Style="{StaticResource BarButton}" Width="46" ToolTip="{Binding Title}"
+                    PreviewMouseLeftButtonDown="OnTaskPress" Click="OnTaskClick" MouseUp="OnTaskMouseUp" MouseEnter="OnTaskEnter" MouseLeave="OnTaskLeave"
+                    ContextMenuOpening="OnTaskMenu">
+              <Grid Width="46" Height="44" Opacity="{Binding Opacity}">
+                <Image Source="{Binding Icon}" Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+                <Image Source="{Binding Overlay}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Margin="20,18,0,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                <Border Height="3" CornerRadius="1.5" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,3"
+                        Width="{Binding IndicatorWidth}" Background="{Binding IndicatorBrush}" />
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border x:Name="TrayDivider" Width="1" Height="24" Margin="8,0" Background="#26FFFFFF" />
+
+      <Button x:Name="OverflowButton" Style="{StaticResource BarButton}" Width="30" ToolTip="{x:Static app:Strings.Taskbar_ShowHiddenIcons}" Click="OnOverflow">
+        <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="10" Text="&#xE70E;" />
+      </Button>
+      <Popup x:Name="Overflow" PlacementTarget="{Binding ElementName=OverflowButton}" Placement="Top" StaysOpen="False"
+             AllowsTransparency="True" VerticalOffset="-12" PopupAnimation="Fade">
+        <Border Background="#F2202026" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="14" Padding="6">
+          <ItemsControl x:Name="HiddenIcons" Focusable="False" MaxWidth="176">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource TrayCell}" Width="40" Height="40" ToolTip="{Binding Title}"
+                        MouseDown="OnTrayDown" MouseUp="OnTrayUp" MouseEnter="OnTrayEnter" MouseLeave="OnTrayLeave" MouseMove="OnTrayMove">
+                  <Image Source="{Binding Icon}" Width="16" Height="16" />
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+      </Popup>
+
+      <ItemsControl x:Name="VisibleIcons" Focusable="False">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource TrayCell}" Width="30" Height="44" ToolTip="{Binding Title}"
+                    MouseDown="OnTrayDown" MouseUp="OnTrayUp" MouseEnter="OnTrayEnter" MouseLeave="OnTrayLeave" MouseMove="OnTrayMove">
+              <Image Source="{Binding Icon}" Width="16" Height="16" />
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Button x:Name="QuickButton" Style="{StaticResource BarButton}" Padding="12,0" ToolTip="{x:Static app:Strings.Taskbar_QuickSettings}" Click="OnQuickSettings">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock x:Name="NetworkGlyph" FontFamily="{StaticResource Glyphs}" FontSize="14" Text="&#xE701;" Margin="0,0,11,0" />
+          <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="14" Text="&#xE767;" />
+          <TextBlock x:Name="BatteryGlyph" FontFamily="{StaticResource Glyphs}" FontSize="14" Margin="11,0,0,0" />
+        </StackPanel>
+      </Button>
+
+      <Button x:Name="ClockButton" Style="{StaticResource BarButton}" Padding="12,0" Click="OnClock">
+        <StackPanel>
+          <TextBlock x:Name="Time" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" />
+          <TextBlock x:Name="Date" FontSize="11" Foreground="{StaticResource Dim}" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Button>
+
+      <Button x:Name="BellButton" Style="{StaticResource BarButton}" Width="40" ToolTip="{x:Static app:Strings.Taskbar_Notifications}" Click="OnBell">
+        <Grid Width="28" Height="28">
+          <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="15" Text="&#xEA8F;" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Border x:Name="BellBadge" Visibility="Collapsed" MinWidth="15" Height="15" CornerRadius="7.5" Background="#FFFF5A4F"
+                  HorizontalAlignment="Right" VerticalAlignment="Top" Padding="3,0">
+            <TextBlock x:Name="BellCount" FontSize="9.5" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </Grid>
+      </Button>
+
+
+      <Popup x:Name="Previews" Placement="Top" StaysOpen="True" AllowsTransparency="True" VerticalOffset="-14" PopupAnimation="Fade">
+        <Border x:Name="PreviewCard" Style="{StaticResource Flyout}" Padding="8">
+          <ItemsControl x:Name="PreviewList" Focusable="False">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource TrayCell}" Width="224" Padding="8" Margin="2,0" Cursor="Hand" MouseLeftButtonUp="OnPreviewClick">
+                  <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                      <TextBlock Text="{Binding Title}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,0,26,0" VerticalAlignment="Center" />
+                      <Button Style="{StaticResource BarButton}" Width="22" Height="22" HorizontalAlignment="Right" Click="OnPreviewClose" ToolTip="{x:Static app:Strings.Taskbar_CloseWindow}">
+                        <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="9" Text="&#xE711;" />
+                      </Button>
+                    </Grid>
+                    <Border Tag="slot" Width="208" Height="124" Background="#14FFFFFF" CornerRadius="6" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+      </Popup>
+
+      <Popup x:Name="QuickFlyout" PlacementTarget="{Binding ElementName=QuickButton}" Placement="Top" StaysOpen="False"
+             AllowsTransparency="True" VerticalOffset="-14" PopupAnimation="Fade" Opened="OnQuickOpened">
+        <Border Style="{StaticResource Flyout}" Width="356">
+          <Grid>
+          <StackPanel x:Name="QuickMain">
+            <ItemsControl x:Name="Tiles" Focusable="False">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="3" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Style="{StaticResource Tile}" Background="{Binding Background}" Foreground="{Binding Foreground}"
+                          Opacity="{Binding Opacity}" Click="OnTile">
+                    <Grid Height="68">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel VerticalAlignment="Center" Margin="6,0">
+                        <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="16" Text="{Binding Glyph}" HorizontalAlignment="Center" />
+                        <TextBlock FontSize="12" Margin="0,7,0,0" Text="{Binding Label}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                      <Button Grid.Column="1" Visibility="{Binding Chevron}" Click="OnTileDetails" Focusable="False" Width="28" Cursor="Hand">
+                        <Button.Template>
+                          <ControlTemplate TargetType="Button">
+                            <Border x:Name="Segment" Background="Transparent" CornerRadius="0,14,14,0">
+                              <Grid>
+                                <Border Width="1" HorizontalAlignment="Left" Margin="0,14" Background="{Binding Foreground}" Opacity="0.25" />
+                                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="10" Text="&#xE76C;" Foreground="{Binding Foreground}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                              </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                              <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Segment" Property="Background" Value="#22FFFFFF" />
+                              </Trigger>
+                            </ControlTemplate.Triggers>
+                          </ControlTemplate>
+                        </Button.Template>
+                      </Button>
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Margin="6,16,6,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="VolumeGlyph" FontFamily="{StaticResource Glyphs}" FontSize="15" Text="&#xE767;" VerticalAlignment="Center"
+                         Background="Transparent" Cursor="Hand" MouseLeftButtonUp="OnMuteClick" ToolTip="{x:Static app:Strings.Taskbar_Mute}" />
+              <Slider x:Name="VolumeSlider" Grid.Column="1" Style="{StaticResource Level}" ValueChanged="OnVolumeChanged" />
+              <TextBlock x:Name="VolumeText" Grid.Column="2" FontSize="12" Foreground="{StaticResource Dim}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+            <Grid x:Name="BrightnessRow" Margin="6,12,6,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+              </Grid.ColumnDefinitions>
+              <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="15" Text="&#xE706;" VerticalAlignment="Center" />
+              <Slider x:Name="BrightnessSlider" Grid.Column="1" Style="{StaticResource Level}" ValueChanged="OnBrightnessChanged" />
+              <TextBlock x:Name="BrightnessText" Grid.Column="2" FontSize="12" Foreground="{StaticResource Dim}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel x:Name="AppVolumesSection" Margin="6,16,6,0">
+              <TextBlock Text="{x:Static app:Strings.Taskbar_Apps}" FontSize="11" Foreground="{StaticResource Dim}" Margin="0,0,0,4" />
+              <ItemsControl x:Name="AppVolumes" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="0,4,0,0">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="112" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Name}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
+                      <Slider Grid.Column="1" Style="{StaticResource Level}" Value="{Binding Volume, Mode=TwoWay}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <StackPanel x:Name="DevicesSection" Margin="6,16,6,0" Visibility="Collapsed">
+              <TextBlock Text="{x:Static app:Strings.Taskbar_Devices}" FontSize="11" Foreground="{StaticResource Dim}" Margin="0,0,0,4" />
+              <ItemsControl x:Name="DeviceList" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="0,4,0,0">
+                      <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,0,50,0" />
+                      <TextBlock Text="{Binding Percent, StringFormat={}{0}%}" FontSize="12" Foreground="{StaticResource Dim}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <Border Height="1" Background="#1FFFFFFF" Margin="0,16,0,10" />
+            <Grid Margin="6,0,0,0">
+              <TextBlock x:Name="FooterText" FontSize="12" Foreground="{StaticResource Dim}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,40,0" />
+              <Button Style="{StaticResource BarButton}" Width="34" Height="34" HorizontalAlignment="Right" ToolTip="{x:Static app:Strings.Taskbar_AllWindowsQuickSettings}" Click="OnWindowsQuickSettings">
+                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="14" Text="&#xE713;" />
+              </Button>
+            </Grid>
+          </StackPanel>
+          <StackPanel x:Name="WifiPanel" Visibility="Collapsed">
+            <Grid Margin="0,0,0,8">
+              <Button Style="{StaticResource BarButton}" Width="32" Height="32" HorizontalAlignment="Left" Click="OnWifiBack" ToolTip="{x:Static app:Strings.Taskbar_Back}">
+                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="12" Text="&#xE72B;" />
+              </Button>
+              <TextBlock Text="{x:Static app:Strings.Taskbar_Wifi}" FontSize="14" FontWeight="SemiBold" Margin="42,0,0,0" VerticalAlignment="Center" />
+              <Button Style="{StaticResource BarButton}" Width="32" Height="32" HorizontalAlignment="Right" Click="OnWifiRefresh" ToolTip="{x:Static app:Strings.Taskbar_Refresh}">
+                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="12" Text="&#xE72C;" />
+              </Button>
+            </Grid>
+            <TextBlock x:Name="WifiStatus" FontSize="12" Foreground="{StaticResource Dim}" TextWrapping="Wrap" Margin="6,0,6,8" Visibility="Collapsed" />
+            <Button x:Name="LocationButton" Style="{StaticResource BarButton}" Height="32" Padding="10,0" HorizontalAlignment="Left" Margin="0,0,0,8"
+                    Visibility="Collapsed" Click="OnLocationSettings">
+              <TextBlock FontSize="12" Text="{x:Static app:Strings.Taskbar_OpenLocationSettings}" Foreground="{StaticResource Accent}" />
+            </Button>
+            <ScrollViewer x:Name="WifiScroll" MaxHeight="320" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,4,0">
+              <ItemsControl x:Name="WifiList" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource TrayCell}" Padding="10,8" Margin="0,1" Cursor="Hand" MouseLeftButtonUp="OnWifiNetwork">
+                      <StackPanel>
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="15" Text="{Binding Glyph}" VerticalAlignment="Center" />
+                          <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Status}" FontSize="11" Foreground="{Binding StatusBrush}" />
+                          </StackPanel>
+                        </Grid>
+                        <DockPanel Margin="30,8,0,0" Visibility="{Binding PasswordVisibility}">
+                          <Button Content="{x:Static app:Strings.Taskbar_Connect}" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4" Click="OnWifiConnectWithPassword" />
+                          <PasswordBox KeyDown="OnPasswordKey" VerticalContentAlignment="Center" Padding="6,4" />
+                        </DockPanel>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            <Border Height="1" Background="#1FFFFFFF" Margin="0,10,0,6" />
+            <Button Style="{StaticResource BarButton}" Height="32" Padding="10,0" HorizontalAlignment="Left" Click="OnWifiSettings">
+              <TextBlock FontSize="12" Text="{x:Static app:Strings.Taskbar_MoreWifiSettings}" />
+            </Button>
+          </StackPanel>
+          </Grid>
+        </Border>
+      </Popup>
+
+      <Popup x:Name="JumpFlyout" Placement="Top" StaysOpen="False" AllowsTransparency="True" VerticalOffset="-14" PopupAnimation="Fade">
+        <Border Style="{StaticResource Flyout}" Width="300" Padding="8">
+          <StackPanel>
+            <StackPanel x:Name="JumpRecentSection">
+              <TextBlock x:Name="JumpRecentTitle" FontSize="12" Foreground="{StaticResource Dim}" Margin="10,4,10,6" />
+              <ItemsControl x:Name="JumpRecent" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Style="{StaticResource JumpRow}" Click="OnJumpItem" ToolTip="{Binding Target}">
+                      <StackPanel Orientation="Horizontal">
+                        <Image Source="{Binding Item.SmallIcon}" Width="16" Height="16" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxWidth="232" />
+                      </StackPanel>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Height="1" Background="#1FFFFFFF" Margin="6,6" />
+            </StackPanel>
+            <Button Style="{StaticResource JumpRow}" Click="OnJumpLaunch">
+              <StackPanel Orientation="Horizontal">
+                <Image x:Name="JumpIcon" Width="16" Height="16" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                <TextBlock x:Name="JumpName" TextTrimming="CharacterEllipsis" MaxWidth="232" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource JumpRow}" Click="OnJumpPin">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="JumpPinGlyph" FontFamily="{StaticResource Glyphs}" FontSize="14" Width="16" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="JumpPinText" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="JumpClose" Style="{StaticResource JumpRow}" Click="OnJumpClose">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="12" Text="&#xE711;" Width="16" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="JumpCloseText" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </Popup>
+
+      <Popup x:Name="CalendarFlyout" PlacementTarget="{Binding ElementName=ClockButton}" Placement="Top" StaysOpen="False"
+             AllowsTransparency="True" VerticalOffset="-14" PopupAnimation="Fade">
+        <Border Style="{StaticResource Flyout}" Width="312">
+          <StackPanel>
+            <TextBlock x:Name="CalendarTime" FontSize="30" FontWeight="SemiBold" />
+            <TextBlock x:Name="CalendarDate" FontSize="13" Foreground="{StaticResource Dim}" Margin="0,2,0,14" />
+            <Grid Margin="0,0,0,8">
+              <TextBlock x:Name="MonthTitle" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource BarButton}" Width="32" Height="32" Click="OnPreviousMonth">
+                  <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="11" Text="&#xE70E;" />
+                </Button>
+                <Button Style="{StaticResource BarButton}" Width="32" Height="32" Click="OnNextMonth">
+                  <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="11" Text="&#xE70D;" />
+                </Button>
+              </StackPanel>
+            </Grid>
+            <UniformGrid x:Name="MonthGrid" Columns="7" />
+            <Border Height="1" Background="#1FFFFFFF" Margin="0,12,0,10" />
+            <Button Style="{StaticResource BarButton}" Height="34" Padding="10,0" HorizontalAlignment="Left" Click="OnNotifications">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="13" Text="&#xEA8F;" VerticalAlignment="Center" />
+                <TextBlock FontSize="12" Text="{x:Static app:Strings.Taskbar_Notifications}" Margin="10,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </Popup>
+    </StackPanel>
+  </Border>
+</Window>

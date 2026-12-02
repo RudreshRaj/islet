@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #f5f3ff;
+         background: radial-gradient(1200px 560px at 70% 10%, #3b2a7a 0%, rgba(59,42,122,0) 60%),
+                     radial-gradient(900px 500px at 10% 110%, #0f3a4a 0%, rgba(15,58,74,0) 60%),
+                     linear-gradient(135deg, #12142c 0%, #1a1238 55%, #0b0a18 100%); }
+  .stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .island { display: flex; align-items: center; gap: 22px; padding: 18px 26px 18px 18px; border-radius: 999px; background: #050509;
+            box-shadow: 0 0 0 1.5px rgba(255,255,255,.08) inset, 0 30px 80px rgba(0,0,0,.55), 0 0 120px rgba(139,123,255,.25); }
+  .art { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #f472b6, #8b5cf6 55%, #22d3ee); }
+  .meta { display: flex; flex-direction: column; gap: 4px; min-width: 250px; }
+  .t { font-size: 24px; font-weight: 600; letter-spacing: -.3px; }
+  .a { font-size: 18px; color: #a7a3c2; }
+  .bars { display: flex; align-items: center; gap: 6px; height: 44px; }
+  .bars i { width: 7px; border-radius: 4px; background: linear-gradient(#a78bfa, #5eead4); }
+  .horizon { width: 520px; height: 2px; margin-top: 34px; border-radius: 2px;
+             background: linear-gradient(90deg, transparent, rgba(125,211,252,.7), transparent); filter: blur(.4px);
+             box-shadow: 0 0 24px 4px rgba(125,211,252,.25); }
+  .brand { display: flex; align-items: center; gap: 22px; margin-top: 58px; }
+  .brand img { width: 84px; height: 84px; }
+  .brand .word { font-size: 76px; font-weight: 600; letter-spacing: -2.5px; line-height: 1; }
+  .tag { margin-top: 18px; font-size: 30px; color: #cfcae8; letter-spacing: -.2px; }
+  .chips { margin-top: 30px; display: flex; gap: 10px; flex-wrap: nowrap; justify-content: center; max-width: 1000px; }
+  .chips span { white-space: nowrap; font-size: 17px; padding: 8px 16px; border-radius: 999px; color: #d9d5f2;
+                background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px rgba(255,255,255,.09) inset; }
+</style></head>
+<body><div class="stage">
+  <div class="island">
+    <div class="art"></div>
+    <div class="meta"><div class="t">Midnight Drive</div><div class="a">Aurora Lane</div></div>
+    <div class="bars"><i style="height:16px"></i><i style="height:34px"></i><i style="height:24px"></i><i style="height:42px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:12px"></i></div>
+  </div>
+  <div class="horizon"></div>
+  <div class="brand"><img src="../islet-mark.svg" alt=""><div class="word">Islet</div></div>
+  <div class="tag">A dynamic island for Windows</div>
+  <div class="chips"><span>Now playing</span><span>Notifications</span><span>Clipboard</span><span>File shelf</span><span>Focus timer</span><span>Agents</span><span>Launcher</span><span>Glass taskbar</span></div>
+</div></body></html>

@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <!-- ManagedShell uses WinForms (Screen, SystemInformation); without this a self-contained publish leaves it out. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- DPI awareness stays in app.manifest: the island is raw Win32, not a WinForms app. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <RootNamespace>Islet.App</RootNamespace>
+    <AssemblyName>Islet</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF projects drop System.IO from implicit usings because of System.Windows.Shapes.Path. -->
+    <Using Include="System.IO" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Strings\Strings.resx" ManifestResourceName="Islet.App.Strings" />
+    <EmbeddedResource Update="Strings\Strings.hi.resx" ManifestResourceName="Islet.App.Strings.hi" />
+    <Compile Include="$(IntermediateOutputPath)Strings.Designer.cs" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Islet.Core\Islet.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="ManagedShell" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" />
+    <PackageReference Include="NAudio.Wasapi" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.Direct3D.Vortice" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" />
+    <PackageReference Include="System.Data.OleDb" />
+    <PackageReference Include="System.Management" />
+    <PackageReference Include="Vortice.Direct3D11" />
+    <PackageReference Include="Vortice.Direct3D12" />
+    <PackageReference Include="Vortice.DXGI" />
+  </ItemGroup>
+  <!-- Strongly typed Strings class. Generated before XAML compilation, because the temporary assembly WPF builds for
+       {x:Static app:Strings.X} skips the normal resource step. -->
+  <Target Name="GenerateStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile" Inputs="Strings\Strings.resx" Outputs="$(IntermediateOutputPath)Strings.Designer.cs">
+    <GenerateResource Sources="Strings\Strings.resx" OutputResources="$(IntermediateOutputPath)Strings.accessor.resources" ExecuteAsTool="false"
+                      StronglyTypedLanguage="CSharp" StronglyTypedNamespace="Islet.App" StronglyTypedClassName="Strings"
+                      StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs" PublicClass="true" />
+  </Target>
+</Project>

@@ -1,0 +1,457 @@
+<Window x:Class="Islet.App.Settings.SettingsWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:Islet.App"
+        Title="{x:Static app:Strings.Settings_WindowTitle}"
+        Width="1000" Height="720" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF141418"
+        Foreground="#F2FFFFFF"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+  <Window.Resources>
+    <FontFamily x:Key="Glyphs">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <SolidColorBrush x:Key="Dim" Color="#99FFFFFF" />
+    <SolidColorBrush x:Key="Line" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="Accent" Color="#FF5CC8FF" />
+
+    <!-- On/off switch for every boolean setting. -->
+    <Style TargetType="CheckBox">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="44" Height="22" Background="Transparent">
+              <Border x:Name="Track" CornerRadius="11" Background="#26FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="1" />
+              <Ellipse x:Name="Knob" Width="14" Height="14" Fill="#CCFFFFFF" HorizontalAlignment="Left" Margin="4,0,0,0" />
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="#FF5CC8FF" />
+                <Setter TargetName="Track" Property="BorderBrush" Value="#FF5CC8FF" />
+                <Setter TargetName="Knob" Property="Fill" Value="#FF0B1B26" />
+                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                <Setter TargetName="Knob" Property="Margin" Value="0,0,4,0" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Track" Property="BorderBrush" Value="#80FFFFFF" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- A setting row: title and explanation on the left, control on the right, hairline below. -->
+    <Style x:Key="Row" TargetType="Grid">
+      <Setter Property="Margin" Value="0,0,0,0" />
+    </Style>
+    <Style x:Key="RowTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="RowText" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource Dim}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,3,24,0" />
+    </Style>
+    <Style x:Key="Group" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{StaticResource Dim}" />
+      <Setter Property="Margin" Value="0,28,0,6" />
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock" BasedOn="{StaticResource RowText}" />
+    <Style x:Key="Separator" TargetType="Border">
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Background" Value="{StaticResource Line}" />
+    </Style>
+
+    <Style x:Key="NavItem" TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="#D9FFFFFF" />
+      <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Back" Background="Transparent" CornerRadius="8" Padding="12,9" Margin="0,1">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="#0FFFFFFF" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="#1AFFFFFF" />
+                <Setter Property="Foreground" Value="#FFFFFFFF" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="248" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Sidebar -->
+    <Border Background="#FF1A1A1F" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,20,14,16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,18">
+          <Border Width="28" Height="28" CornerRadius="8" Background="#FF2A2A31">
+            <Border Width="18" Height="7" CornerRadius="3.5" Background="Black" VerticalAlignment="Top" Margin="0,6,0,0" />
+          </Border>
+          <TextBlock Text="{x:Static app:Strings.Settings_AppName}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0" />
+          <TextBlock x:Name="SidebarVersion" FontSize="11" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="8,2,0,0" FontFamily="Cascadia Mono, Consolas" />
+        </StackPanel>
+        <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource NavItem}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBoxItem Tag="General"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE9E9;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_General}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Island"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE737;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Island}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Alerts"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xEA8F;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_AlertsAndNotifications}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Taskbar"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE75B;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Taskbar}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Widgets"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xF0E2;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_MediaAndWidgets}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Streams"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE8BD;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Streams}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Agents"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE756;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_CodingAgents}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Gaming"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE7FC;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Gaming}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Wallpaper"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE91B;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Wallpaper}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Clipboard"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xF0E3;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_ClipboardAndShelf}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Keys"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE765;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_Keys}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="Rules"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE71D;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_AppRules}" FontSize="14" /></StackPanel></ListBoxItem>
+          <ListBoxItem Tag="About"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="{StaticResource Glyphs}" Text="&#xE946;" FontSize="15" Width="28" VerticalAlignment="Center" /><TextBlock Text="{x:Static app:Strings.Settings_About}" FontSize="14" /></StackPanel></ListBoxItem>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <!-- Content -->
+    <ScrollViewer x:Name="ContentScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="44,28,44,40" MaxWidth="760" HorizontalAlignment="Stretch">
+        <TextBlock Text="{x:Static app:Strings.Settings_SidebarTitle}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Dim}" />
+        <TextBlock x:Name="SectionTitle" Text="{x:Static app:Strings.Settings_General}" FontSize="34" FontWeight="Bold" Margin="0,2,0,0" />
+        <TextBlock x:Name="ErrorText" Foreground="#FFFF6B6B" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,10,0,0" />
+
+        <!-- General -->
+        <StackPanel x:Name="GeneralSection" Tag="General">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Startup}" />
+          <Grid Style="{StaticResource Row}" Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_RunAtStartup}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_RunAtStartupDesc}" /></StackPanel>
+            <CheckBox x:Name="StartWithWindows" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_DownloadUpdatesAutomatically}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_AutoUpdateDesc}" /></StackPanel>
+            <CheckBox x:Name="AutoUpdate" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_SearchLauncher}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_SearchLauncherDesc}" /></StackPanel>
+            <CheckBox x:Name="LauncherEnabled" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10,0,4"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_SearchFolders}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_SearchFoldersDesc}" /></StackPanel>
+            <Button x:Name="AddSearchFolder" Grid.Column="1" VerticalAlignment="Center" Content="{x:Static app:Strings.Settings_AddFolder}" /></Grid>
+          <ItemsControl x:Name="SearchFolderList" Margin="0,2,0,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,3"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding}" Foreground="#E6FFFFFF" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <Button Grid.Column="1" Content="{x:Static app:Strings.Settings_Remove}" Tag="{Binding}" Click="OnRemoveSearchFolder" Padding="10,2" Margin="12,0,0,0" /></Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,10" Text="{x:Static app:Strings.Settings_SearchFoldersTip}" />
+          <Border Style="{StaticResource Separator}" />
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_LanguageGroup}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Language}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_LanguageDesc}" /></StackPanel>
+            <ComboBox x:Name="LanguageChoice" Grid.Column="1" MinWidth="230" VerticalAlignment="Center">
+              <ComboBoxItem Content="{x:Static app:Strings.Settings_SystemDefault}" />
+              <ComboBoxItem Content="English" />
+              <ComboBoxItem Content="हिन्दी" />
+            </ComboBox></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Island -->
+        <StackPanel x:Name="IslandSection" Tag="Island" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Behaviour}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_StayHidden}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_StayHiddenDesc}" /></StackPanel>
+            <CheckBox x:Name="AutoHide" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_OpenOnHover}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_OpenOnHoverDesc}" /></StackPanel>
+            <CheckBox x:Name="ExpandOnHover" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_HideInFullScreen}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_HideInFullScreenDesc}" /></StackPanel>
+            <CheckBox x:Name="HideInFullscreen" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Display}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_DisplayDesc}" /></StackPanel>
+            <ComboBox x:Name="Monitor" Grid.Column="1" MinWidth="230" VerticalAlignment="Center">
+              <ComboBoxItem Content="{x:Static app:Strings.Settings_PrimaryDisplay}" />
+              <ComboBoxItem Content="{x:Static app:Strings.Settings_DisplayOfTheActiveWindow}" />
+            </ComboBox></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Appearance}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_GlassTint}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_GlassTintDesc}" /></StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Slider x:Name="GlassTint" Width="200" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" />
+              <TextBlock x:Name="TintValue" Width="44" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Dim}" />
+            </StackPanel></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_PrivacyDots}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_PrivacyDotsDesc}" /></StackPanel>
+            <CheckBox x:Name="PrivacyDots" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Alerts and notifications -->
+        <StackPanel x:Name="AlertsSection" Tag="Alerts" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Notifications}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ShowNotifications}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_ShowNotificationsDesc}" /></StackPanel>
+            <CheckBox x:Name="MirrorNotifications" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_PopUps}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Volume}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_VolumeDesc}" /></StackPanel>
+            <CheckBox x:Name="HudVolume" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ReplaceVolumeFlyout}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_ReplaceVolumeFlyoutDesc}" /></StackPanel>
+            <CheckBox x:Name="HudReplaceFlyout" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Brightness}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_BrightnessDesc}" /></StackPanel>
+            <CheckBox x:Name="HudBrightness" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_CapsLockAndNumLock}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_LockKeysDesc}" /></StackPanel>
+            <CheckBox x:Name="HudLockKeys" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Battery}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_BatteryDesc}" /></StackPanel>
+            <CheckBox x:Name="HudPower" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_AudioOutputSwitched}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_AudioOutputDesc}" /></StackPanel>
+            <CheckBox x:Name="HudAudioDevice" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_MicrophoneMuted}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_MicrophoneMutedDesc}" /></StackPanel>
+            <CheckBox x:Name="HudMicrophone" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Copied}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_CopiedDesc}" /></StackPanel>
+            <CheckBox x:Name="HudCopied" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Taskbar -->
+        <StackPanel x:Name="TaskbarSection" Tag="Taskbar" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_TaskbarGroup}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_GlassTaskbar}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_GlassTaskbarDesc}" /></StackPanel>
+            <CheckBox x:Name="GlassTaskbar" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ShowOnAllDisplays}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_AllDisplaysDesc}" /></StackPanel>
+            <CheckBox x:Name="TaskbarAllDisplays" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <TextBlock Style="{StaticResource RowText}" Margin="0,10" Text="{x:Static app:Strings.Settings_TaskbarTip}" />
+        </StackPanel>
+
+        <!-- Media and widgets -->
+        <StackPanel x:Name="WidgetsSection" Tag="Widgets" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Media}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_SyncedLyrics}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_LyricsDesc}" /></StackPanel>
+            <CheckBox x:Name="Lyrics" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_ScreenRecording}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_RecordSystemSound}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_RecordSystemSoundDesc}" /></StackPanel>
+            <CheckBox x:Name="RecordSystemSound" Grid.Column="1" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_RecordMicrophone}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_RecordMicrophoneDesc}" /></StackPanel>
+            <CheckBox x:Name="RecordMicrophone" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_TodayTab}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_WeatherCity}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_WeatherCityDesc}" /></StackPanel>
+            <TextBox x:Name="WeatherCity" Grid.Column="1" Width="230" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_FocusTimer}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_FocusLength}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_FocusLengthDesc}" /></StackPanel>
+            <TextBox x:Name="FocusMinutes" Grid.Column="1" Width="72" TextAlignment="Center" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ShortBreakLength}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_MinutesDesc}" /></StackPanel>
+            <TextBox x:Name="ShortBreakMinutes" Grid.Column="1" Width="72" TextAlignment="Center" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_LongBreakLength}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_MinutesDesc}" /></StackPanel>
+            <TextBox x:Name="LongBreakMinutes" Grid.Column="1" Width="72" TextAlignment="Center" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_SessionsBeforeLong}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_SessionsBeforeLongDesc}" /></StackPanel>
+            <TextBox x:Name="FocusCycle" Grid.Column="1" Width="72" TextAlignment="Center" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_FocusGoal}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_FocusGoalDesc}" /></StackPanel>
+            <TextBox x:Name="FocusGoal" Grid.Column="1" Width="72" TextAlignment="Center" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_FocusAutoStart}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_FocusAutoStartDesc}" /></StackPanel>
+            <CheckBox x:Name="FocusAutoStart" Grid.Column="1" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_FocusSound}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_FocusSoundDesc}" /></StackPanel>
+            <CheckBox x:Name="FocusSound" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Streams -->
+        <StackPanel x:Name="StreamsSection" Tag="Streams" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_LiveChat}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ShowChatInTheIsland}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_ShowChatDesc}" /></StackPanel>
+            <CheckBox x:Name="StreamChat" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_TwitchGroup}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Channel}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_TwitchChannelDesc}" /></StackPanel>
+            <TextBox x:Name="TwitchChannel" Grid.Column="1" Width="230" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_YouTubeGroup}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_LiveStreamOrChannel}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_YouTubeTargetDesc}" /></StackPanel>
+            <TextBox x:Name="YouTubeChat" Grid.Column="1" Width="230" VerticalAlignment="Center" /></Grid>
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_YouTubeApiKey}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_YouTubeApiKeyDesc}" /></StackPanel>
+            <PasswordBox x:Name="YouTubeApiKey" Grid.Column="1" Width="230" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Coding agents -->
+        <StackPanel x:Name="AgentsSection" Tag="Agents" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Activity}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ShowCodingAgentActivity}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_AgentActivityDesc}" /></StackPanel>
+            <CheckBox x:Name="AgentActivity" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_ConnectAnAgent}" />
+          <TextBlock Style="{StaticResource RowText}" Margin="0,0,0,8" Text="{x:Static app:Strings.Settings_ConnectAgentDesc}" />
+          <TextBox x:Name="HookSetup" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas" FontSize="11" TextWrapping="NoWrap"
+                   MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+          <Button x:Name="CopyHookSetup" Content="{x:Static app:Strings.Settings_CopyHookSetup}" HorizontalAlignment="Left" Margin="0,10,0,0" />
+        </StackPanel>
+
+        <!-- Gaming -->
+        <StackPanel x:Name="GamingSection" Tag="Gaming" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_FrameRate}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_CountFramesPerSecond}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_CountFpsDesc}" /></StackPanel>
+            <CheckBox x:Name="FpsCounter" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_CornerCounter}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_CornerCounterDesc}" /></StackPanel>
+            <CheckBox x:Name="FpsOverlay" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <TextBlock Style="{StaticResource RowText}" Margin="0,12,0,0" Text="{x:Static app:Strings.Settings_FpsPermissionTip}" />
+        </StackPanel>
+
+        <!-- Wallpaper -->
+        <StackPanel x:Name="WallpaperSection" Tag="Wallpaper" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_VideoWallpaper}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_Video}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_VideoDesc}" /></StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BrowseWallpaper" Content="{x:Static app:Strings.Settings_ChooseVideoButton}" />
+              <Button x:Name="ClearWallpaper" Content="{x:Static app:Strings.Settings_TurnOff}" Margin="8,0,0,0" />
+            </StackPanel></Grid>
+          <TextBox x:Name="WallpaperVideo" IsReadOnly="True" Margin="0,0,0,10" />
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Clipboard and shelf -->
+        <StackPanel x:Name="ClipboardSection" Tag="Clipboard" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Clipboard}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ClipboardHistory}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_ClipboardHistoryDesc}" /></StackPanel>
+            <CheckBox x:Name="ClipboardHistory" Grid.Column="1" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+        </StackPanel>
+
+        <!-- Keys -->
+        <StackPanel x:Name="KeysSection" Tag="Keys" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Shortcuts}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_MuteMicrophone}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_MuteMicrophoneDesc}" /></StackPanel>
+            <TextBox x:Name="MicHotkey" Grid.Column="1" Width="200" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_ClipboardHistory}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_ClipboardHotkeyDesc}" /></StackPanel>
+            <TextBox x:Name="ClipHotkey" Grid.Column="1" Width="200" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_BrightnessUp}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_BrightnessUpDesc}" /></StackPanel>
+            <TextBox x:Name="BrightnessUpHotkey" Grid.Column="1" Width="200" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_BrightnessDown}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_BrightnessDownDesc}" /></StackPanel>
+            <TextBox x:Name="BrightnessDownHotkey" Grid.Column="1" Width="200" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <Grid Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Style="{StaticResource RowTitle}" Text="{x:Static app:Strings.Settings_SearchLauncher}" /><TextBlock Style="{StaticResource RowText}" Text="{x:Static app:Strings.Settings_LauncherHotkeyDesc}" />
+              <TextBlock x:Name="LauncherHotkeyStatus" Style="{StaticResource RowText}" Foreground="#FFFFB454" Visibility="Collapsed" Margin="0,4,0,0" /></StackPanel>
+            <TextBox x:Name="LauncherHotkey" Grid.Column="1" Width="200" VerticalAlignment="Center" /></Grid>
+          <Border Style="{StaticResource Separator}" />
+          <TextBlock x:Name="HotkeyHint" Style="{StaticResource Hint}" Margin="0,12,0,0" Text="{x:Static app:Strings.Settings_HotkeyExample}" />
+        </StackPanel>
+
+        <!-- App rules -->
+        <StackPanel x:Name="RulesSection" Tag="Rules" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_PerApp}" />
+          <TextBlock Style="{StaticResource RowText}" Margin="0,0,0,10" Text="{x:Static app:Strings.Settings_RulesDesc}" />
+          <DataGrid x:Name="Rules" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True"
+                    HeadersVisibility="Column" MinHeight="120" Margin="0,0,0,10">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{x:Static app:Strings.Settings_RuleApp}" Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+              <DataGridComboBoxColumn x:Name="BehaviourColumn" Header="{x:Static app:Strings.Settings_RuleBehaviour}" SelectedItemBinding="{Binding Behaviour}" Width="150" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <DockPanel>
+            <Button x:Name="RemoveRule" Content="{x:Static app:Strings.Settings_RemoveSelected}" DockPanel.Dock="Right" Margin="8,0,0,0" />
+            <ComboBox x:Name="RunningApps" IsEditable="False" MinWidth="240" HorizontalAlignment="Left" />
+          </DockPanel>
+          <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="{x:Static app:Strings.Settings_RulesPickHint}" />
+        </StackPanel>
+
+        <!-- About -->
+        <StackPanel x:Name="AboutSection" Tag="About" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_Version}" />
+          <TextBlock x:Name="VersionText" FontSize="14" Margin="0,4,0,0" />
+          <TextBlock Style="{StaticResource Group}" Text="{x:Static app:Strings.Settings_SettingsFile}" />
+          <DockPanel>
+            <Button x:Name="OpenFile" Content="{x:Static app:Strings.Settings_OpenSettingsJson}" DockPanel.Dock="Right" Margin="12,0,0,0" />
+            <TextBlock x:Name="FilePath" Style="{StaticResource RowText}" VerticalAlignment="Center" Margin="0" />
+          </DockPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

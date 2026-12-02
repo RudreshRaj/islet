@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Agent_Asking" xml:space="preserve"><value>आपसे एक सवाल पूछ रहा है</value></data>
+  <data name="Agent_AsksPermission" xml:space="preserve"><value>अनुमति मांग रहा है</value></data>
+  <data name="Agent_AsksToUse" xml:space="preserve"><value>{0} चलाने की अनुमति मांग रहा है</value></data>
+  <data name="Agent_Browsing" xml:space="preserve"><value>वेब देख रहा है</value></data>
+  <data name="Agent_Editing" xml:space="preserve"><value>बदलाव कर रहा है</value></data>
+  <data name="Agent_EditingFile" xml:space="preserve"><value>{0} बदल रहा है</value></data>
+  <data name="Agent_Finished" xml:space="preserve"><value>पूरा हुआ</value></data>
+  <data name="Agent_HasQuestion" xml:space="preserve"><value>एक सवाल है</value></data>
+  <data name="Agent_Name" xml:space="preserve"><value>एजेंट</value></data>
+  <data name="Agent_NeedsInput" xml:space="preserve"><value>आपका जवाब चाहिए</value></data>
+  <data name="Agent_Planning" xml:space="preserve"><value>योजना बना रहा है</value></data>
+  <data name="Agent_Reading" xml:space="preserve"><value>पढ़ रहा है</value></data>
+  <data name="Agent_ReadingFile" xml:space="preserve"><value>{0} पढ़ रहा है</value></data>
+  <data name="Agent_Ready" xml:space="preserve"><value>तैयार</value></data>
+  <data name="Agent_RunningCommand" xml:space="preserve"><value>कमांड चला रहा है</value></data>
+  <data name="Agent_RunningSubagent" xml:space="preserve"><value>सब-एजेंट चला रहा है</value></data>
+  <data name="Agent_Searching" xml:space="preserve"><value>खोज रहा है</value></data>
+  <data name="Agent_StoppedWithError" xml:space="preserve"><value>गड़बड़ी से रुक गया</value></data>
+  <data name="Agent_Thinking" xml:space="preserve"><value>सोच रहा है</value></data>
+  <data name="Agent_Working" xml:space="preserve"><value>काम कर रहा है</value></data>
+  <data name="Agents_Allow" xml:space="preserve"><value>हां</value></data>
+  <data name="Agents_AskNext" xml:space="preserve"><value>आगे</value></data>
+  <data name="Agents_AskPickSome" xml:space="preserve"><value>एक या ज़्यादा चुनें, फिर आगे</value></data>
+  <data name="Agents_AskProgress" xml:space="preserve"><value>सवाल {0} / {1}</value></data>
+  <data name="Agents_AskQuestion" xml:space="preserve"><value>{0} पूछ रहा है</value></data>
+  <data name="Agents_AskTerminal" xml:space="preserve"><value>टर्मिनल</value></data>
+  <data name="Agents_Deny" xml:space="preserve"><value>नहीं</value></data>
+  <data name="Agents_DoneToast" xml:space="preserve"><value>{0} का काम पूरा</value></data>
+  <data name="Agents_Empty" xml:space="preserve"><value>अभी कोई एजेंट सेशन नहीं</value></data>
+  <data name="Agents_EmptyHint" xml:space="preserve"><value>जोड़ने का तरीका: सेटिंग्स &gt; कोडिंग एजेंट</value></data>
+  <data name="Agents_HoverToAnswer" xml:space="preserve"><value>{0} · जवाब देने के लिए पॉइंटर लाएं</value></data>
+  <data name="Agents_Title" xml:space="preserve"><value>एजेंट</value></data>
+  <data name="Ago_Days" xml:space="preserve"><value>{0} दिन</value></data>
+  <data name="Ago_Hours" xml:space="preserve"><value>{0} घं.</value></data>
+  <data name="Ago_Minutes" xml:space="preserve"><value>{0} मि.</value></data>
+  <data name="Ago_Now" xml:space="preserve"><value>अभी</value></data>
+  <data name="Call_Camera" xml:space="preserve"><value>कैमरा</value></data>
+  <data name="Call_CameraBlocked" xml:space="preserve"><value>प्राइवेसी सेटिंग्स में कैमरा बंद है</value></data>
+  <data name="Call_CameraPreview" xml:space="preserve"><value>कैमरा प्रीव्यू</value></data>
+  <data name="Call_CameraPreviewHint" xml:space="preserve"><value>जुड़ने से पहले खुद को देख लें</value></data>
+  <data name="Call_CameraUnavailable" xml:space="preserve"><value>कैमरा उपलब्ध नहीं है</value></data>
+  <data name="Call_Microphone" xml:space="preserve"><value>माइक</value></data>
+  <data name="Call_Mute" xml:space="preserve"><value>म्यूट</value></data>
+  <data name="Call_NoCamera" xml:space="preserve"><value>कोई कैमरा नहीं मिला</value></data>
+  <data name="Call_NoMicrophone" xml:space="preserve"><value>कोई माइक नहीं</value></data>
+  <data name="Call_NoSpeakers" xml:space="preserve"><value>कोई स्पीकर नहीं</value></data>
+  <data name="Call_Speakers" xml:space="preserve"><value>स्पीकर</value></data>
+  <data name="Call_StartingCamera" xml:space="preserve"><value>कैमरा शुरू हो रहा है</value></data>
+  <data name="Call_StopCamera" xml:space="preserve"><value>कैमरा बंद</value></data>
+  <data name="Call_Title" xml:space="preserve"><value>कॉल</value></data>
+  <data name="Call_Unmute" xml:space="preserve"><value>अनम्यूट</value></data>
+  <data name="Capture_NoText" xml:space="preserve"><value>स्निप में कोई टेक्स्ट नहीं मिला</value></data>
+  <data name="Capture_ScreenshotSaved" xml:space="preserve"><value>स्क्रीनशॉट Pictures में सेव हुआ</value></data>
+  <data name="Chat_ChannelOffline" xml:space="preserve"><value>चैनल अभी लाइव नहीं है</value></data>
+  <data name="Chat_Connecting" xml:space="preserve"><value>जुड़ रहा है</value></data>
+  <data name="Chat_ConnectingTo" xml:space="preserve"><value>#{0} से जुड़ रहा है</value></data>
+  <data name="Chat_Ended" xml:space="preserve"><value>लाइव चैट खत्म हो गई</value></data>
+  <data name="Chat_FindingYouTube" xml:space="preserve"><value>YouTube स्ट्रीम ढूंढ रहा है</value></data>
+  <data name="Chat_Live" xml:space="preserve"><value>लाइव चैट</value></data>
+  <data name="Chat_NoLiveChat" xml:space="preserve"><value>इस वीडियो में अभी लाइव चैट नहीं है</value></data>
+  <data name="Chat_ScrolledBack" xml:space="preserve"><value>पीछे स्क्रॉल किया · नए संदेशों के लिए नीचे जाएं</value></data>
+  <data name="Chat_Title" xml:space="preserve"><value>चैट</value></data>
+  <data name="Chat_TwitchRetrying" xml:space="preserve"><value>Twitch चैट से नहीं जुड़ पाया, फिर कोशिश हो रही है</value></data>
+  <data name="Chat_Waiting" xml:space="preserve"><value>संदेशों का इंतज़ार</value></data>
+  <data name="Chat_YouTubeBadKey" xml:space="preserve"><value>YouTube ने API की नहीं मानी</value></data>
+  <data name="Chat_YouTubeLive" xml:space="preserve"><value>YouTube लाइव चैट</value></data>
+  <data name="Chat_YouTubeNeedsKey" xml:space="preserve"><value>YouTube चैट के लिए API की चाहिए (सेटिंग्स &gt; स्ट्रीम)</value></data>
+  <data name="Chat_YouTubeNotFound" xml:space="preserve"><value>YouTube चैनल नहीं मिला</value></data>
+  <data name="Chat_YouTubeQuota" xml:space="preserve"><value>आज का YouTube API कोटा खत्म</value></data>
+  <data name="Chat_YouTubeRetrying" xml:space="preserve"><value>YouTube से नहीं जुड़ पाया, फिर कोशिश हो रही है</value></data>
+  <data name="Clip_Files" xml:space="preserve"><value>{0} फ़ाइलें</value></data>
+  <data name="Clip_FilesList" xml:space="preserve"><value>{0} फ़ाइलें: {1}</value></data>
+  <data name="Clip_Image" xml:space="preserve"><value>इमेज {0} × {1}</value></data>
+  <data name="Clipboard_Empty" xml:space="preserve"><value>कुछ कॉपी करें, वह यहां दिखेगा</value></data>
+  <data name="Clipboard_KeysHint" xml:space="preserve"><value>खोजने के लिए लिखें · ↑ ↓ से चुनें · Enter से पेस्ट · Esc से बंद</value></data>
+  <data name="Clipboard_Matches" xml:space="preserve"><value>{0} मिले · Esc से साफ़ करें</value></data>
+  <data name="Clipboard_NoMatch" xml:space="preserve"><value>"{0}" से कुछ नहीं मिला</value></data>
+  <data name="Clipboard_OneMatch" xml:space="preserve"><value>1 मिला · Esc से साफ़ करें</value></data>
+  <data name="Clipboard_Title" xml:space="preserve"><value>क्लिपबोर्ड</value></data>
+  <data name="Common_Battery" xml:space="preserve"><value>बैटरी {0}%</value></data>
+  <data name="Common_BatteryCharging" xml:space="preserve"><value>बैटरी {0}% · चार्ज हो रही है</value></data>
+  <data name="Common_NotConnected" xml:space="preserve"><value>कनेक्ट नहीं</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>उपलब्ध नहीं</value></data>
+  <data name="Controls_Recording" xml:space="preserve"><value>रिकॉर्डिंग</value></data>
+  <data name="Controls_Title" xml:space="preserve"><value>कंट्रोल</value></data>
+  <data name="Devices_BatteryLow" xml:space="preserve"><value>{0} की बैटरी कम है</value></data>
+  <data name="Devices_Connected" xml:space="preserve"><value>{0} जुड़ गया</value></data>
+  <data name="Devices_Controller" xml:space="preserve"><value>कंट्रोलर {0}</value></data>
+  <data name="Hud_CapsLockOff" xml:space="preserve"><value>Caps Lock बंद</value></data>
+  <data name="Hud_CapsLockOn" xml:space="preserve"><value>Caps Lock चालू</value></data>
+  <data name="Hud_Charging" xml:space="preserve"><value>चार्ज हो रहा है</value></data>
+  <data name="Hud_LowBattery" xml:space="preserve"><value>बैटरी कम है</value></data>
+  <data name="Hud_MicrophoneMuted" xml:space="preserve"><value>माइक म्यूट</value></data>
+  <data name="Hud_MicrophoneOn" xml:space="preserve"><value>माइक चालू</value></data>
+  <data name="Hud_Muted" xml:space="preserve"><value>म्यूट</value></data>
+  <data name="Hud_NumLockOff" xml:space="preserve"><value>Num Lock बंद</value></data>
+  <data name="Hud_NumLockOn" xml:space="preserve"><value>Num Lock चालू</value></data>
+  <data name="Hud_OnBattery" xml:space="preserve"><value>बैटरी पर</value></data>
+  <data name="Jump_CloseAll" xml:space="preserve"><value>सभी {0} विंडो बंद करें</value></data>
+  <data name="Jump_CloseWindow" xml:space="preserve"><value>विंडो बंद करें</value></data>
+  <data name="Jump_Pin" xml:space="preserve"><value>टास्कबार पर पिन करें</value></data>
+  <data name="Jump_Recent" xml:space="preserve"><value>हाल की</value></data>
+  <data name="Jump_Unpin" xml:space="preserve"><value>टास्कबार से हटाएं</value></data>
+  <data name="Launcher_EmptyRecent" xml:space="preserve"><value>यहाँ से खोले गए ऐप और फ़ाइलें अगली बार सबसे ऊपर दिखेंगी</value></data>
+  <data name="Launcher_Hint" xml:space="preserve"><value>↑↓ चुनें · Enter खोलें · Ctrl+Enter फ़ोल्डर में दिखाएँ · Esc बंद करें</value></data>
+  <data name="Launcher_KindApp" xml:space="preserve"><value>ऐप</value></data>
+  <data name="Launcher_KindCalculation" xml:space="preserve"><value>कॉपी के लिए Enter</value></data>
+  <data name="Launcher_KindFile" xml:space="preserve"><value>फ़ाइल</value></data>
+  <data name="Launcher_KindFolder" xml:space="preserve"><value>फ़ोल्डर</value></data>
+  <data name="Launcher_KindSetting" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="Launcher_NoResults" xml:space="preserve"><value>“{0}” के लिए कुछ नहीं मिला</value></data>
+  <data name="Launcher_Placeholder" xml:space="preserve"><value>ऐप, फ़ाइलें और सेटिंग्स खोजें</value></data>
+  <data name="Launcher_Recent" xml:space="preserve"><value>हाल ही में</value></data>
+  <data name="Launcher_Searching" xml:space="preserve"><value>फ़ाइलें खोजी जा रही हैं…</value></data>
+  <data name="Launcher_SettingsApps" xml:space="preserve"><value>इंस्टॉल किए गए ऐप</value></data>
+  <data name="Launcher_SettingsBattery" xml:space="preserve"><value>बैटरी और पावर सेटिंग्स</value></data>
+  <data name="Launcher_SettingsBluetooth" xml:space="preserve"><value>ब्लूटूथ सेटिंग्स</value></data>
+  <data name="Launcher_SettingsDisplay" xml:space="preserve"><value>डिस्प्ले सेटिंग्स</value></data>
+  <data name="Launcher_SettingsNotifications" xml:space="preserve"><value>नोटिफ़िकेशन सेटिंग्स</value></data>
+  <data name="Launcher_SettingsSound" xml:space="preserve"><value>साउंड सेटिंग्स</value></data>
+  <data name="Launcher_SettingsStorage" xml:space="preserve"><value>स्टोरेज सेटिंग्स</value></data>
+  <data name="Launcher_SettingsUpdate" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="Launcher_SettingsWallpaper" xml:space="preserve"><value>बैकग्राउंड और वॉलपेपर</value></data>
+  <data name="Launcher_SettingsWifi" xml:space="preserve"><value>वाई-फ़ाई सेटिंग्स</value></data>
+  <data name="Media_NothingPlaying" xml:space="preserve"><value>कुछ नहीं चल रहा</value></data>
+  <data name="Notes_EmptyHint" xml:space="preserve"><value>ऊपर वाली लाइन पर क्लिक करके लिखना शुरू करें</value></data>
+  <data name="Notes_InMinutes" xml:space="preserve"><value>{0} मि. में</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>नोट या रिमाइंडर जोड़ें</value></data>
+  <data name="Notes_Reminded" xml:space="preserve"><value>याद दिलाया</value></data>
+  <data name="Notes_Reminder" xml:space="preserve"><value>रिमाइंडर</value></data>
+  <data name="Notes_ReminderHud" xml:space="preserve"><value>रिमाइंडर · {0}</value></data>
+  <data name="Notes_ReminderToast" xml:space="preserve"><value>रिमाइंडर</value></data>
+  <data name="Notes_SaveHint" xml:space="preserve"><value>Enter से सेव · Esc से रद्द</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>नोट्स</value></data>
+  <data name="Notes_Tomorrow" xml:space="preserve"><value>कल {0}</value></data>
+  <data name="Notes_TypingHint" xml:space="preserve"><value>"stretch in 30m" या "call Sam at 5pm" से रिमाइंडर बनता है</value></data>
+  <data name="Notifications_Apps" xml:space="preserve"><value>{0} ऐप</value></data>
+  <data name="Notifications_ClearAll" xml:space="preserve"><value>सब हटाएं</value></data>
+  <data name="Notifications_Empty" xml:space="preserve"><value>कोई नई सूचना नहीं</value></data>
+  <data name="Notifications_EmptyHint" xml:space="preserve"><value>आपके ऐप्स की नई सूचनाएं यहां दिखेंगी</value></data>
+  <data name="Notifications_NeedPackage" xml:space="preserve"><value>सूचनाओं के लिए पैकेज चाहिए</value></data>
+  <data name="Notifications_NeedPackageHint" xml:space="preserve"><value>एक बार scripts\register-package.ps1 चलाएं</value></data>
+  <data name="Notifications_OneApp" xml:space="preserve"><value>1 ऐप</value></data>
+  <data name="Notifications_Range" xml:space="preserve"><value>{2} में से {0}-{1}, और देखने के लिए स्क्रॉल करें</value></data>
+  <data name="Notifications_Title" xml:space="preserve"><value>सूचनाएं</value></data>
+  <data name="Recording_CouldNotSave" xml:space="preserve"><value>रिकॉर्डिंग सेव नहीं हो पाई</value></data>
+  <data name="Recording_CouldNotStart" xml:space="preserve"><value>रिकॉर्डिंग शुरू नहीं हो पाई</value></data>
+  <data name="Recording_Saved" xml:space="preserve"><value>रिकॉर्डिंग Videos\Islet में सेव हुई</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>जानकारी</value></data>
+  <data name="Settings_Activity" xml:space="preserve"><value>गतिविधि</value></data>
+  <data name="Settings_AddFolder" xml:space="preserve"><value>फ़ोल्डर जोड़ें</value></data>
+  <data name="Settings_AgentActivityDesc" xml:space="preserve"><value>हर प्रोजेक्ट के लिए काम जारी, जवाब चाहिए और पूरा हुआ, साथ ही काम खत्म होने पर Windows सूचना।</value></data>
+  <data name="Settings_AlertsAndNotifications" xml:space="preserve"><value>अलर्ट और सूचनाएं</value></data>
+  <data name="Settings_AllDisplaysDesc" xml:space="preserve"><value>हर मॉनिटर पर एक पिल, जिसमें उसी पर खुली विंडो दिखती हैं। ट्रे आइकन, क्विक सेटिंग्स और सूचनाएं मुख्य डिस्प्ले पर रहती हैं।</value></data>
+  <data name="Settings_AppName" xml:space="preserve"><value>Islet</value></data>
+  <data name="Settings_AppRules" xml:space="preserve"><value>ऐप नियम</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>रूप</value></data>
+  <data name="Settings_AudioOutputDesc" xml:space="preserve"><value>अब कौन-से स्पीकर या हेडफ़ोन बज रहे हैं।</value></data>
+  <data name="Settings_AudioOutputSwitched" xml:space="preserve"><value>ऑडियो आउटपुट बदला</value></data>
+  <data name="Settings_AutoUpdateDesc" xml:space="preserve"><value>नए वर्शन बैकग्राउंड में डाउनलोड होते हैं; सुविधा हो तब ट्रे मेनू से रीस्टार्ट करें।</value></data>
+  <data name="Settings_Battery" xml:space="preserve"><value>बैटरी</value></data>
+  <data name="Settings_BatteryDesc" xml:space="preserve"><value>चार्जिंग, प्लग निकालना, कम बैटरी और Bluetooth डिवाइस की बैटरी।</value></data>
+  <data name="Settings_Behaviour" xml:space="preserve"><value>व्यवहार</value></data>
+  <data name="Settings_Brightness" xml:space="preserve"><value>ब्राइटनेस</value></data>
+  <data name="Settings_BrightnessDesc" xml:space="preserve"><value>ब्राइटनेस कीज़ और डिस्प्ले ब्राइटनेस में बदलाव।</value></data>
+  <data name="Settings_BrightnessDown" xml:space="preserve"><value>ब्राइटनेस कम</value></data>
+  <data name="Settings_BrightnessDownDesc" xml:space="preserve"><value>10% के कदम।</value></data>
+  <data name="Settings_BrightnessUp" xml:space="preserve"><value>ब्राइटनेस ज़्यादा</value></data>
+  <data name="Settings_BrightnessUpDesc" xml:space="preserve"><value>कर्सर के नीचे वाला डिस्प्ले, बाहरी मॉनिटर भी (DDC/CI)।</value></data>
+  <data name="Settings_CapsLockAndNumLock" xml:space="preserve"><value>Caps Lock और Num Lock</value></data>
+  <data name="Settings_Channel" xml:space="preserve"><value>चैनल</value></data>
+  <data name="Settings_ChooseVideo" xml:space="preserve"><value>वीडियो वॉलपेपर चुनें</value></data>
+  <data name="Settings_ChooseVideoButton" xml:space="preserve"><value>वीडियो चुनें…</value></data>
+  <data name="Settings_Clipboard" xml:space="preserve"><value>क्लिपबोर्ड</value></data>
+  <data name="Settings_ClipboardAndShelf" xml:space="preserve"><value>क्लिपबोर्ड और शेल्फ़</value></data>
+  <data name="Settings_ClipboardHistory" xml:space="preserve"><value>क्लिपबोर्ड हिस्ट्री</value></data>
+  <data name="Settings_ClipboardHistoryDesc" xml:space="preserve"><value>आखिरी 50 चीज़ें रखता है (पिन की हुई बनी रहती हैं)। पासवर्ड मैनेजर जिसे निजी बताते हैं, वह कभी सेव नहीं होता। फ़ाइलें शेल्फ़ पर रखने के लिए उन्हें आइलैंड पर खींचें।</value></data>
+  <data name="Settings_ClipboardHotkeyDesc" xml:space="preserve"><value>क्लिपबोर्ड टैब खोलता है; ऐरो कीज़ और Enter से पेस्ट।</value></data>
+  <data name="Settings_CodingAgents" xml:space="preserve"><value>कोडिंग एजेंट</value></data>
+  <data name="Settings_ConnectAgentDesc" xml:space="preserve"><value>हुक वाले एजेंट एक लोकल एंडपॉइंट (127.0.0.1:47823) पर रिपोर्ट करते हैं। इसे एजेंट की सेटिंग्स फ़ाइल के hooks सेक्शन में जोड़ें। जो हुक पहले से 127.0.0.1:47823/agent पर भेजते हैं, वे भी काम करते हैं।</value></data>
+  <data name="Settings_ConnectAnAgent" xml:space="preserve"><value>एजेंट जोड़ें</value></data>
+  <data name="Settings_Copied" xml:space="preserve"><value>कॉपी हुआ</value></data>
+  <data name="Settings_CopiedDesc" xml:space="preserve"><value>कुछ कॉपी होने पर छोटी-सी पुष्टि।</value></data>
+  <data name="Settings_CopyHookSetup" xml:space="preserve"><value>हुक सेटअप कॉपी करें</value></data>
+  <data name="Settings_CornerCounter" xml:space="preserve"><value>कोने में काउंटर</value></data>
+  <data name="Settings_CornerCounterDesc" xml:space="preserve"><value>गेम सामने हो तो ऊपर बाएं कोने में छोटा FPS काउंटर।</value></data>
+  <data name="Settings_CountFpsDesc" xml:space="preserve"><value>सामने वाले ऐप का FPS, Stats टैब पर।</value></data>
+  <data name="Settings_CountFramesPerSecond" xml:space="preserve"><value>फ़्रेम प्रति सेकंड गिनें</value></data>
+  <data name="Settings_Display" xml:space="preserve"><value>डिस्प्ले</value></data>
+  <data name="Settings_DisplayDesc" xml:space="preserve"><value>आइलैंड किस स्क्रीन पर रहे।</value></data>
+  <data name="Settings_DisplayOfTheActiveWindow" xml:space="preserve"><value>सक्रिय विंडो वाला डिस्प्ले</value></data>
+  <data name="Settings_DownloadUpdatesAutomatically" xml:space="preserve"><value>अपडेट अपने-आप डाउनलोड करें</value></data>
+  <data name="Settings_FpsPermissionTip" xml:space="preserve"><value>अगर Stats टैब पर 'FPS: see Settings' दिखे, तो एडमिन टर्मिनल में एक बार यह चलाएं, फिर साइन आउट करके दोबारा साइन इन करें: Add-LocalGroupMember -Group 'Performance Log Users' -Member $env:USERNAME</value></data>
+  <data name="Settings_FrameRate" xml:space="preserve"><value>फ़्रेम रेट</value></data>
+  <data name="Settings_Gaming" xml:space="preserve"><value>गेमिंग</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>सामान्य</value></data>
+  <data name="Settings_GlassTaskbar" xml:space="preserve"><value>ग्लास टास्कबार</value></data>
+  <data name="Settings_GlassTaskbarDesc" xml:space="preserve"><value>पिन किए ऐप, खुली विंडो, ट्रे आइकन, क्विक सेटिंग्स और घड़ी वाली तैरती पिल। यह Windows टास्कबार की ऑटो-हाइड सेटिंग मानती है, और इसे बंद करने या ऐप छोड़ने पर Windows टास्कबार लौट आता है।</value></data>
+  <data name="Settings_GlassTint" xml:space="preserve"><value>ग्लास टिंट</value></data>
+  <data name="Settings_GlassTintDesc" xml:space="preserve"><value>कम मतलब ज़्यादा साफ़ ग्लास। Windows के ट्रांसपेरेंसी इफ़ेक्ट चालू होने चाहिए।</value></data>
+  <data name="Settings_HideInFullScreen" xml:space="preserve"><value>फ़ुल स्क्रीन में छिपाएं</value></data>
+  <data name="Settings_HideInFullScreenDesc" xml:space="preserve"><value>गेम, फ़ुल-स्क्रीन वीडियो और प्रेज़ेंटेशन के लिए हट जाए।</value></data>
+  <data name="Settings_HotkeyExample" xml:space="preserve"><value>जैसे Ctrl+Alt+M, Ctrl+Shift+F9 या Ctrl+Alt+PageUp।</value></data>
+  <data name="Settings_HotkeyHint" xml:space="preserve"><value>जैसे Ctrl+Alt+M, Ctrl+Shift+F9 या Ctrl+Alt+PageUp। शॉर्टकट बंद करने के लिए खाली छोड़ें।</value></data>
+  <data name="Settings_HotkeyInvalid" xml:space="preserve"><value>अभी सही शॉर्टकट नहीं है: मॉडिफ़ायर (Ctrl, Alt, Shift, Win) के साथ कोई अक्षर, अंक, F1-F24, PageUp या PageDown चुनें।</value></data>
+  <data name="Settings_Island" xml:space="preserve"><value>आइलैंड</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>कीज़</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>भाषा</value></data>
+  <data name="Settings_LanguageDesc" xml:space="preserve"><value>आइलैंड तुरंत बदल जाता है; टास्कबार और यह विंडो रीस्टार्ट के बाद।</value></data>
+  <data name="Settings_LanguageGroup" xml:space="preserve"><value>भाषा</value></data>
+  <data name="Settings_LauncherFallback" xml:space="preserve"><value>{0} किसी दूसरे ऐप के पास है, इसलिए लॉन्चर {1} से खुलता है।</value></data>
+  <data name="Settings_LauncherHotkeyDesc" xml:space="preserve"><value>सर्च लॉन्चर खोलता है।</value></data>
+  <data name="Settings_LauncherTaken" xml:space="preserve"><value>{0} किसी दूसरे ऐप के पास है। कोई दूसरा शॉर्टकट चुनें।</value></data>
+  <data name="Settings_LiveChat" xml:space="preserve"><value>लाइव चैट</value></data>
+  <data name="Settings_LiveStreamOrChannel" xml:space="preserve"><value>लाइव स्ट्रीम या चैनल</value></data>
+  <data name="Settings_LockKeysDesc" xml:space="preserve"><value>जब इनमें से कोई की चालू या बंद हो।</value></data>
+  <data name="Settings_LyricsDesc" xml:space="preserve"><value>गाना चलते समय मौजूदा लाइन दिखाता है। गाने का नाम, कलाकार और लंबाई lrclib.net पर खोजी जाती है; और कुछ नहीं भेजा जाता।</value></data>
+  <data name="Settings_Media" xml:space="preserve"><value>मीडिया</value></data>
+  <data name="Settings_MediaAndWidgets" xml:space="preserve"><value>मीडिया और विजेट</value></data>
+  <data name="Settings_MicrophoneMuted" xml:space="preserve"><value>माइक म्यूट</value></data>
+  <data name="Settings_MicrophoneMutedDesc" xml:space="preserve"><value>जब माइक म्यूट या अनम्यूट हो।</value></data>
+  <data name="Settings_MuteMicrophone" xml:space="preserve"><value>माइक म्यूट करें</value></data>
+  <data name="Settings_MuteMicrophoneDesc" xml:space="preserve"><value>हर ऐप में काम करता है।</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>सूचनाएं</value></data>
+  <data name="Settings_OpenOnHover" xml:space="preserve"><value>पॉइंटर रखते ही खोलें</value></data>
+  <data name="Settings_OpenOnHoverDesc" xml:space="preserve"><value>आइलैंड पर पॉइंटर रखने से पूरा कार्ड खुलता है।</value></data>
+  <data name="Settings_OpenSettingsJson" xml:space="preserve"><value>settings.json खोलें</value></data>
+  <data name="Settings_PerApp" xml:space="preserve"><value>हर ऐप के लिए</value></data>
+  <data name="Settings_PopUps" xml:space="preserve"><value>पॉप-अप</value></data>
+  <data name="Settings_PrimaryDisplay" xml:space="preserve"><value>मुख्य डिस्प्ले</value></data>
+  <data name="Settings_PrivacyDots" xml:space="preserve"><value>प्राइवेसी डॉट</value></data>
+  <data name="Settings_PrivacyDotsDesc" xml:space="preserve"><value>माइक चलने पर नारंगी डॉट, कैमरे के लिए हरा।</value></data>
+  <data name="Settings_ReadFailed" xml:space="preserve"><value>settings.json पढ़ी नहीं जा सकी, डिफ़ॉल्ट सेटिंग्स चल रही हैं: {0}</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="Settings_RemoveSelected" xml:space="preserve"><value>चुना हुआ हटाएं</value></data>
+  <data name="Settings_ReplaceVolumeFlyout" xml:space="preserve"><value>Windows का वॉल्यूम पॉप-अप बदलें</value></data>
+  <data name="Settings_ReplaceVolumeFlyoutDesc" xml:space="preserve"><value>वॉल्यूम कीज़ दबाने पर Windows फ़्लायआउट की जगह आइलैंड दिखता है।</value></data>
+  <data name="Settings_RuleApp" xml:space="preserve"><value>ऐप (प्रोसेस का नाम)</value></data>
+  <data name="Settings_RuleBehaviour" xml:space="preserve"><value>व्यवहार</value></data>
+  <data name="Settings_RulesDesc" xml:space="preserve"><value>इनमें से कोई ऐप सामने हो तो आइलैंड पूरी तरह छिप जाता है या पतली पट्टी बन जाता है (पॉप-अप फिर भी दिखते हैं)।</value></data>
+  <data name="Settings_RulesPickHint" xml:space="preserve"><value>नियम जोड़ने के लिए कोई चालू ऐप चुनें।</value></data>
+  <data name="Settings_RunAtStartup" xml:space="preserve"><value>स्टार्टअप पर चलाएं</value></data>
+  <data name="Settings_RunAtStartupDesc" xml:space="preserve"><value>Windows में साइन इन करते ही Islet शुरू करें।</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>सेटिंग्स सेव नहीं हो पाईं: {0}</value></data>
+  <data name="Settings_SearchFolders" xml:space="preserve"><value>खोज फ़ोल्डर</value></data>
+  <data name="Settings_SearchFoldersDesc" xml:space="preserve"><value>लॉन्चर इन फ़ोल्डरों की फ़ाइलें भी ढूँढता है, जिन्हें Windows सर्च इंडेक्स छोड़ देता है। हर 15 मिनट में बैकग्राउंड में स्कैन होते हैं।</value></data>
+  <data name="Settings_SearchFoldersTip" xml:space="preserve"><value>सुझाव: Windows Settings &gt; Privacy &amp; security &gt; Searching Windows &gt; Enhanced चुनने पर Windows पूरे PC को इंडेक्स करता है, और लॉन्चर वे फ़ाइलें भी ढूँढ लेता है।</value></data>
+  <data name="Settings_SearchLauncher" xml:space="preserve"><value>सर्च लॉन्चर</value></data>
+  <data name="Settings_SearchLauncherDesc" xml:space="preserve"><value>स्क्रीन के बीच में ऐप, फ़ाइलें और सेटिंग्स खोजने के लिए सर्च बार।</value></data>
+  <data name="Settings_SettingsFile" xml:space="preserve"><value>सेटिंग्स फ़ाइल</value></data>
+  <data name="Settings_Shortcuts" xml:space="preserve"><value>शॉर्टकट</value></data>
+  <data name="Settings_ShowChatDesc" xml:space="preserve"><value>चैनल सेट होने पर चैट टैब जोड़ता है, और चैट चलते समय छोटे आइलैंड में नया संदेश दिखाता है।</value></data>
+  <data name="Settings_ShowChatInTheIsland" xml:space="preserve"><value>आइलैंड में चैट दिखाएं</value></data>
+  <data name="Settings_ShowCodingAgentActivity" xml:space="preserve"><value>कोडिंग एजेंट की गतिविधि दिखाएं</value></data>
+  <data name="Settings_ShowNotifications" xml:space="preserve"><value>दूसरे ऐप्स की सूचनाएं दिखाएं</value></data>
+  <data name="Settings_ShowNotificationsDesc" xml:space="preserve"><value>नई सूचनाएं आइलैंड से निकलकर दिखती हैं; सूचनाएं टैब और टास्कबार की घंटी में सारी मिलती हैं।</value></data>
+  <data name="Settings_ShowOnAllDisplays" xml:space="preserve"><value>सभी डिस्प्ले पर दिखाएं</value></data>
+  <data name="Settings_SidebarTitle" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="Settings_Startup" xml:space="preserve"><value>स्टार्टअप</value></data>
+  <data name="Settings_StayHidden" xml:space="preserve"><value>छिपा रहे</value></data>
+  <data name="Settings_StayHiddenDesc" xml:space="preserve"><value>गाना चलते समय भी आइलैंड ऊपर के किनारे में छिपा रहे। बाहर लाने के लिए ऊपर बीच वाले किनारे पर पॉइंटर ले जाएं। पॉप-अप थोड़ी देर के लिए फिर भी दिखते हैं।</value></data>
+  <data name="Settings_Streams" xml:space="preserve"><value>स्ट्रीम</value></data>
+  <data name="Settings_SyncedLyrics" xml:space="preserve"><value>साथ चलते बोल</value></data>
+  <data name="Settings_SystemDefault" xml:space="preserve"><value>सिस्टम के अनुसार</value></data>
+  <data name="Settings_Taskbar" xml:space="preserve"><value>टास्कबार</value></data>
+  <data name="Settings_TaskbarGroup" xml:space="preserve"><value>टास्कबार</value></data>
+  <data name="Settings_TaskbarTip" xml:space="preserve"><value>क्रम बदलने के लिए आइकन खींचें। हाल की फ़ाइलें, पिन करने-हटाने और विंडो बंद करने के लिए आइकन पर राइट-क्लिक करें।</value></data>
+  <data name="Settings_TodayTab" xml:space="preserve"><value>आज टैब</value></data>
+  <data name="Settings_TurnOff" xml:space="preserve"><value>बंद करें</value></data>
+  <data name="Settings_TwitchChannelDesc" xml:space="preserve"><value>चैनल का नाम या twitch.tv लिंक। चैट बिना नाम बताए पढ़ी जाती है; कोई अकाउंट या साइन-इन नहीं।</value></data>
+  <data name="Settings_TwitchGroup" xml:space="preserve"><value>TWITCH</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>वर्शन</value></data>
+  <data name="Settings_VersionLine" xml:space="preserve"><value>वर्शन {0} · रिलीज़ github.com/{1} से</value></data>
+  <data name="Settings_Video" xml:space="preserve"><value>वीडियो</value></data>
+  <data name="Settings_VideoDesc" xml:space="preserve"><value>डेस्कटॉप आइकन के पीछे बिना आवाज़ के लगातार चलता है (MP4, WMV, MOV)। बंद करने पर आपका सामान्य वॉलपेपर लौट आता है।</value></data>
+  <data name="Settings_VideoFilter" xml:space="preserve"><value>वीडियो|*.mp4;*.m4v;*.wmv;*.mov;*.avi|सभी फ़ाइलें|*.*</value></data>
+  <data name="Settings_VideoWallpaper" xml:space="preserve"><value>वीडियो वॉलपेपर</value></data>
+  <data name="Settings_Volume" xml:space="preserve"><value>वॉल्यूम</value></data>
+  <data name="Settings_VolumeDesc" xml:space="preserve"><value>बदलने पर लेवल दिखाएं।</value></data>
+  <data name="Settings_Wallpaper" xml:space="preserve"><value>वॉलपेपर</value></data>
+  <data name="Settings_WeatherCity" xml:space="preserve"><value>मौसम का शहर</value></data>
+  <data name="Settings_WeatherCityDesc" xml:space="preserve"><value>मौसम बंद करने के लिए खाली छोड़ें। नाम open-meteo.com पर खोजा जाता है।</value></data>
+  <data name="Settings_WindowTitle" xml:space="preserve"><value>Islet सेटिंग्स</value></data>
+  <data name="Settings_YouTubeApiKey" xml:space="preserve"><value>YouTube Data API की</value></data>
+  <data name="Settings_YouTubeApiKeyDesc" xml:space="preserve"><value>YouTube चैट सिर्फ़ की वाले ऐप्स को देता है। Google Cloud में मुफ़्त बनाएं (YouTube Data API v3)। इसके रोज़ के कोटे में कुछ घंटे की चैट आ जाती है।</value></data>
+  <data name="Settings_YouTubeGroup" xml:space="preserve"><value>YOUTUBE</value></data>
+  <data name="Settings_YouTubeTargetDesc" xml:space="preserve"><value>लाइव वीडियो का लिंक, या किसी चैनल का @handle ताकि वह जो भी स्ट्रीम करे, दिखे।</value></data>
+  <data name="Shelf_Clear" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="Shelf_Copied" xml:space="preserve"><value>शेल्फ़ से {0} फ़ाइलें</value></data>
+  <data name="Shelf_CopyAll" xml:space="preserve"><value>सब कॉपी करें</value></data>
+  <data name="Shelf_Empty" xml:space="preserve"><value>फ़ाइलें पास रखने के लिए यहां छोड़ें</value></data>
+  <data name="Shelf_Remove" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="Shelf_Share" xml:space="preserve"><value>शेयर करें</value></data>
+  <data name="Shelf_ShareFailed" xml:space="preserve"><value>इस फ़ाइल को शेयर नहीं कर सके</value></data>
+  <data name="Shelf_Title" xml:space="preserve"><value>शेल्फ़</value></data>
+  <data name="Shelf_TitleCount" xml:space="preserve"><value>शेल्फ़ · {0}</value></data>
+  <data name="Stats_Fps" xml:space="preserve"><value>{0} fps · {1}</value></data>
+  <data name="Stats_FpsNeedsPermission" xml:space="preserve"><value>FPS: सेटिंग्स देखें</value></data>
+  <data name="Stats_Memory" xml:space="preserve"><value>मेमोरी</value></data>
+  <data name="Stats_MemoryOf" xml:space="preserve"><value>{1} में से {0}</value></data>
+  <data name="Stats_Network" xml:space="preserve"><value>नेटवर्क</value></data>
+  <data name="Stats_Title" xml:space="preserve"><value>सिस्टम</value></data>
+  <data name="Taskbar_AllWindowsQuickSettings" xml:space="preserve"><value>Windows की सभी क्विक सेटिंग्स</value></data>
+  <data name="Taskbar_Apps" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="Taskbar_Back" xml:space="preserve"><value>वापस</value></data>
+  <data name="Taskbar_CloseWindow" xml:space="preserve"><value>विंडो बंद करें</value></data>
+  <data name="Taskbar_Connect" xml:space="preserve"><value>कनेक्ट करें</value></data>
+  <data name="Taskbar_Devices" xml:space="preserve"><value>डिवाइस</value></data>
+  <data name="Taskbar_MoreWifiSettings" xml:space="preserve"><value>Wi-Fi की और सेटिंग्स</value></data>
+  <data name="Taskbar_Mute" xml:space="preserve"><value>म्यूट</value></data>
+  <data name="Taskbar_Notifications" xml:space="preserve"><value>सूचनाएं</value></data>
+  <data name="Taskbar_OpenLocationSettings" xml:space="preserve"><value>लोकेशन सेटिंग्स खोलें</value></data>
+  <data name="Taskbar_QuickSettings" xml:space="preserve"><value>क्विक सेटिंग्स</value></data>
+  <data name="Taskbar_Refresh" xml:space="preserve"><value>रिफ़्रेश</value></data>
+  <data name="Taskbar_Search" xml:space="preserve"><value>खोजें</value></data>
+  <data name="Taskbar_Settings" xml:space="preserve"><value>Islet सेटिंग्स</value></data>
+  <data name="Taskbar_ShowDesktop" xml:space="preserve"><value>डेस्कटॉप दिखाएं</value></data>
+  <data name="Taskbar_ShowHiddenIcons" xml:space="preserve"><value>छिपे आइकन दिखाएं</value></data>
+  <data name="Taskbar_Start" xml:space="preserve"><value>स्टार्ट</value></data>
+  <data name="Taskbar_TaskManager" xml:space="preserve"><value>टास्क मैनेजर</value></data>
+  <data name="Taskbar_TaskView" xml:space="preserve"><value>टास्क व्यू</value></data>
+  <data name="Taskbar_UseWindowsTaskbar" xml:space="preserve"><value>Windows टास्कबार इस्तेमाल करें</value></data>
+  <data name="Taskbar_Wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="Tile_Balanced" xml:space="preserve"><value>संतुलित</value></data>
+  <data name="Tile_Bluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="Tile_CopyText" xml:space="preserve"><value>टेक्स्ट कॉपी</value></data>
+  <data name="Tile_Efficiency" xml:space="preserve"><value>बचत</value></data>
+  <data name="Tile_Lock" xml:space="preserve"><value>लॉक</value></data>
+  <data name="Tile_MicOff" xml:space="preserve"><value>माइक बंद</value></data>
+  <data name="Tile_MicOn" xml:space="preserve"><value>माइक चालू</value></data>
+  <data name="Tile_Muted" xml:space="preserve"><value>म्यूट</value></data>
+  <data name="Tile_NightLight" xml:space="preserve"><value>नाइट लाइट</value></data>
+  <data name="Tile_Performance" xml:space="preserve"><value>परफ़ॉर्मेंस</value></data>
+  <data name="Tile_Record" xml:space="preserve"><value>रिकॉर्ड</value></data>
+  <data name="Tile_Screenshot" xml:space="preserve"><value>स्क्रीनशॉट</value></data>
+  <data name="Tile_Sleep" xml:space="preserve"><value>स्लीप</value></data>
+  <data name="Tile_Snip" xml:space="preserve"><value>स्निप</value></data>
+  <data name="Tile_Sound" xml:space="preserve"><value>आवाज़</value></data>
+  <data name="Tile_StopRecording" xml:space="preserve"><value>रोकें {0}</value></data>
+  <data name="Tile_Wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="Timer_Focusing" xml:space="preserve"><value>फ़ोकस जारी</value></data>
+  <data name="Timer_OnBreak" xml:space="preserve"><value>ब्रेक पर</value></data>
+  <data name="Timer_Pause" xml:space="preserve"><value>रोकें</value></data>
+  <data name="Timer_Paused" xml:space="preserve"><value>रुका हुआ</value></data>
+  <data name="Timer_Resume" xml:space="preserve"><value>जारी रखें</value></data>
+  <data name="Today_AllDay" xml:space="preserve"><value>आज</value></data>
+  <data name="Today_Title" xml:space="preserve"><value>आज</value></data>
+  <data name="Today_WeatherHint" xml:space="preserve"><value>मौसम के लिए सेटिंग्स में शहर जोड़ें</value></data>
+  <data name="Tray_GlassTaskbar" xml:space="preserve"><value>ग्लास टास्कबार</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Islet बंद करें</value></data>
+  <data name="Tray_RestartToUpdate" xml:space="preserve"><value>{0} पर अपडेट के लिए रीस्टार्ट करें</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>सेटिंग्स…</value></data>
+  <data name="Tray_StartWithWindows" xml:space="preserve"><value>Windows के साथ शुरू करें</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>अपडेट {0} तैयार है · ट्रे मेनू से रीस्टार्ट करें</value></data>
+  <data name="Weather_Clear" xml:space="preserve"><value>साफ़</value></data>
+  <data name="Weather_Drizzle" xml:space="preserve"><value>बूंदाबांदी</value></data>
+  <data name="Weather_Fog" xml:space="preserve"><value>कोहरा</value></data>
+  <data name="Weather_MostlyClear" xml:space="preserve"><value>ज़्यादातर साफ़</value></data>
+  <data name="Weather_Overcast" xml:space="preserve"><value>घने बादल</value></data>
+  <data name="Weather_PartlyCloudy" xml:space="preserve"><value>आंशिक बादल</value></data>
+  <data name="Weather_Rain" xml:space="preserve"><value>बारिश</value></data>
+  <data name="Weather_Snow" xml:space="preserve"><value>बर्फ़</value></data>
+  <data name="Weather_Thunderstorm" xml:space="preserve"><value>आंधी-तूफ़ान</value></data>
+  <data name="Wifi_AccessDenied" xml:space="preserve"><value>Windows ने Wi-Fi तक पहुंच की अनुमति नहीं दी।</value></data>
+  <data name="Wifi_Connected" xml:space="preserve"><value>कनेक्टेड · डिस्कनेक्ट के लिए क्लिक करें</value></data>
+  <data name="Wifi_Connecting" xml:space="preserve"><value>{0} से कनेक्ट हो रहा है…</value></data>
+  <data name="Wifi_CouldNotConnect" xml:space="preserve"><value>{0} से कनेक्ट नहीं हो पाया।</value></data>
+  <data name="Wifi_Looking" xml:space="preserve"><value>नेटवर्क ढूंढ रहा है…</value></data>
+  <data name="Wifi_NeedsLocation" xml:space="preserve"><value>Windows सिर्फ़ उन्हीं ऐप्स को Wi-Fi नेटवर्क दिखाता है जिन्हें लोकेशन की अनुमति है।</value></data>
+  <data name="Wifi_NoAdapter" xml:space="preserve"><value>कोई Wi-Fi एडेप्टर नहीं मिला।</value></data>
+  <data name="Wifi_NoNetworks" xml:space="preserve"><value>कोई नेटवर्क नहीं मिला। Windows सिर्फ़ उन्हीं ऐप्स को Wi-Fi नेटवर्क दिखाता है जिन्हें लोकेशन की अनुमति है।</value></data>
+  <data name="Wifi_Open" xml:space="preserve"><value>खुला</value></data>
+  <data name="Wifi_Secured" xml:space="preserve"><value>सुरक्षित</value></data>
+  <data name="Wifi_WrongPassword" xml:space="preserve"><value>गलत पासवर्ड।</value></data>
+  <data name="Settings_ScreenRecording" xml:space="preserve"><value>स्क्रीन रिकॉर्डिंग</value></data>
+  <data name="Settings_RecordSystemSound" xml:space="preserve"><value>सिस्टम की आवाज़ रिकॉर्ड करें</value></data>
+  <data name="Settings_RecordSystemSoundDesc" xml:space="preserve"><value>Record टाइल की रिकॉर्डिंग में स्पीकर पर चल रही आवाज़ भी शामिल करता है।</value></data>
+  <data name="Settings_RecordMicrophone" xml:space="preserve"><value>माइक्रोफ़ोन रिकॉर्ड करें</value></data>
+  <data name="Settings_RecordMicrophoneDesc" xml:space="preserve"><value>डिफ़ॉल्ट माइक्रोफ़ोन से आपकी आवाज़ जोड़ता है। पहली बार Windows माइक्रोफ़ोन की अनुमति माँगेगा।</value></data>
+  <data name="Focus_Title" xml:space="preserve"><value>फ़ोकस</value></data>
+  <data name="Focus_ShortBreak" xml:space="preserve"><value>छोटा ब्रेक</value></data>
+  <data name="Focus_LongBreak" xml:space="preserve"><value>लंबा ब्रेक</value></data>
+  <data name="Focus_Ready" xml:space="preserve"><value>फ़ोकस के लिए तैयार</value></data>
+  <data name="Focus_BreakReady" xml:space="preserve"><value>ब्रेक तैयार है</value></data>
+  <data name="Focus_Start" xml:space="preserve"><value>शुरू करें</value></data>
+  <data name="Focus_StartBreak" xml:space="preserve"><value>ब्रेक शुरू करें</value></data>
+  <data name="Focus_Skip" xml:space="preserve"><value>छोड़ें</value></data>
+  <data name="Focus_Reset" xml:space="preserve"><value>रीसेट</value></data>
+  <data name="Focus_AddFive" xml:space="preserve"><value>+5 मिनट</value></data>
+  <data name="Focus_Minutes" xml:space="preserve"><value>{0} मिनट</value></data>
+  <data name="Focus_TaskPlaceholder" xml:space="preserve"><value>आप किस पर काम कर रहे हैं?</value></data>
+  <data name="Focus_TodayLabel" xml:space="preserve"><value>आज</value></data>
+  <data name="Focus_SessionsOfGoal" xml:space="preserve"><value>{1} में से {0} सेशन</value></data>
+  <data name="Focus_Week" xml:space="preserve"><value>पिछले 7 दिन</value></data>
+  <data name="Focus_DoneShortBreak" xml:space="preserve"><value>फ़ोकस पूरा · {0} मिनट का ब्रेक</value></data>
+  <data name="Focus_DoneLongBreak" xml:space="preserve"><value>चक्र पूरा · {0} मिनट का लंबा ब्रेक</value></data>
+  <data name="Focus_BreakOver" xml:space="preserve"><value>ब्रेक खत्म · फिर से फ़ोकस करें</value></data>
+  <data name="Focus_ToastTitle" xml:space="preserve"><value>फ़ोकस टाइमर</value></data>
+  <data name="Settings_FocusTimer" xml:space="preserve"><value>फ़ोकस टाइमर</value></data>
+  <data name="Settings_FocusLength" xml:space="preserve"><value>फ़ोकस की अवधि</value></data>
+  <data name="Settings_FocusLengthDesc" xml:space="preserve"><value>हर फ़ोकस सेशन के मिनट (1–180)। आइलैंड से भी बदलें: व्हील, − / + या प्रीसेट।</value></data>
+  <data name="Settings_ShortBreakLength" xml:space="preserve"><value>छोटा ब्रेक</value></data>
+  <data name="Settings_LongBreakLength" xml:space="preserve"><value>लंबा ब्रेक</value></data>
+  <data name="Settings_MinutesDesc" xml:space="preserve"><value>मिनट (1–180)</value></data>
+  <data name="Settings_SessionsBeforeLong" xml:space="preserve"><value>लंबे ब्रेक से पहले सेशन</value></data>
+  <data name="Settings_SessionsBeforeLongDesc" xml:space="preserve"><value>एक चक्र में फ़ोकस सेशन (1–12)</value></data>
+  <data name="Settings_FocusGoal" xml:space="preserve"><value>रोज़ का लक्ष्य</value></data>
+  <data name="Settings_FocusGoalDesc" xml:space="preserve"><value>हर दिन कितने फ़ोकस सेशन करने हैं</value></data>
+  <data name="Settings_FocusAutoStart" xml:space="preserve"><value>अगला चरण अपने आप शुरू करें</value></data>
+  <data name="Settings_FocusAutoStartDesc" xml:space="preserve"><value>नहीं तो आइलैंड ब्रेक या अगला सेशन शुरू करने का इंतज़ार करेगा</value></data>
+  <data name="Settings_FocusSound" xml:space="preserve"><value>चरण खत्म होने पर आवाज़</value></data>
+  <data name="Settings_FocusSoundDesc" xml:space="preserve"><value>Windows की सूचना वाली आवाज़ बजाता है</value></data>
+</root>

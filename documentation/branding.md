@@ -1,0 +1,39 @@
+# Branding
+
+Everything visual about Islet lives in [`assets/brand`](../assets/brand). The sources are SVG and HTML, and the PNGs and the app icon are rendered from them.
+
+## Files
+
+| File | Use |
+|---|---|
+| `islet-mark.svg` | The app mark (source of truth): a dark pill floating over a soft horizon on a navy-to-violet tile |
+| `islet-mark.png` | 512 px render of the mark |
+| `islet-logo-dark.png` / `islet-logo-light.png` | Mark and wordmark, for dark and light backgrounds (the README picks one by theme) |
+| `islet-banner.png` | 1280 × 640: GitHub social preview and README header |
+| `islet-linkedin.png` | 1200 × 627: link preview size for LinkedIn and other social posts |
+| `source/logo.html`, `source/banner.html` | Layout sources for the logo and banners |
+| `src/Islet.App/Assets/app.ico` | App, tray and package icon (16–256 px), packed from the mark |
+
+Screenshots are in [`assets/screenshots`](../assets/screenshots) and videos in [`assets/video`](../assets/video). They're captured from the demo mode (see [architecture.md](architecture.md#developer-switches)), so they never show personal data.
+
+## Regenerating
+
+```powershell
+scripts\make-brand.ps1
+```
+
+It needs Chrome or Edge, which it runs headless. Re-run `scripts\register-package.ps1` afterwards, so the package logos pick up the new icon.
+
+## Palette
+
+| Token | Hex | Where |
+|---|---|---|
+| Night | `#12142c` | Backgrounds |
+| Deep violet | `#2a1d4f` | Tile and banner gradients |
+| Island | `#04040a` | The pill |
+| Lavender | `#a78bfa` | Accent gradient start |
+| Sky | `#7dd3fc` | Horizon line |
+| Mint | `#5eead4` | Accent gradient end, live dot |
+| Mist | `#f5f3ff` | Text on dark |
+
+Type is Segoe UI Variable Display, semibold for the wordmark with tight tracking.

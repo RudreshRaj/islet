@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Islet.App/Islet.App.csproj" />
+    <Project Path="src/Islet.Core/Islet.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Islet.Core.Tests/Islet.Core.Tests.csproj" />
+  </Folder>
+</Solution>

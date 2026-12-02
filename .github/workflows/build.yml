@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Islet.slnx
+
+      - name: Format check
+        run: dotnet format Islet.slnx --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build Islet.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test tests/Islet.Core.Tests -c Release --no-build
