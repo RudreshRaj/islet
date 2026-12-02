@@ -17,7 +17,8 @@ A glass pill at the top of your screen for music, alerts, your clipboard, focus 
 </p>
 
 <p align="center">
-  <img src="assets/video/islet-tour.gif" alt="Islet tour: now playing, tabs, HUDs and the focus timer" width="860">
+  <img src="assets/video/islet-tour.gif" alt="Islet tour: now playing, tabs, HUDs and the focus timer" width="860"><br>
+  <sub><a href="assets/video/islet-tour-music.mp4">Watch the full tour in 1080p with sound</a></sub>
 </p>
 
 ---

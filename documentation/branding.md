@@ -14,7 +14,7 @@ Everything visual about Islet lives in [`assets/brand`](../assets/brand). The so
 | `source/logo.html`, `source/banner.html` | Layout sources for the logo and banners |
 | `src/Islet.App/Assets/app.ico` | App, tray and package icon (16–256 px), packed from the mark |
 
-Screenshots are in [`assets/screenshots`](../assets/screenshots) and videos in [`assets/video`](../assets/video). They're captured from the demo mode (see [architecture.md](architecture.md#developer-switches)), so they never show personal data.
+Screenshots are in [`assets/screenshots`](../assets/screenshots) and videos in [`assets/video`](../assets/video). `islet-tour-music.mp4` is the 1080p tour with an original ambient soundtrack, synthesised for this project and free to use, for social posts. They're captured from the demo mode (see [architecture.md](architecture.md#developer-switches)), so they never show personal data.
 
 ## Regenerating
 
