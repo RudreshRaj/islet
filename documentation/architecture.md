@@ -165,7 +165,7 @@ A sparse package (`packaging/sparse/AppxManifest.xml`, registered by `scripts/re
 | `ISLET_OPEN_LAUNCHER=<query>` | Opens the search launcher with that query at start |
 | `ISLET_SETTINGS_PAGE=<index>` | Opens the settings window on that sidebar page (0 = General) |
 | `ISLET_DEMO=1` | Demo mode: sample data in every panel (media, notifications, clipboard, shelf, notes, agents, Today, focus, chat). Live sources are ignored and nothing is saved, so screenshots show no personal data. The glass taskbar stays out instead of auto-hiding |
-| `ISLET_DEMO=tour` | Demo mode plus a 57-second loop through compact media, every tab, the volume and microphone HUDs and an agent alert, for recording. The glass taskbar is off during the tour |
+| `ISLET_DEMO=tour` | Demo mode plus a 57-second loop through compact media, every tab, the volume and microphone HUDs and an agent alert, for recording. The glass taskbar stays in view |
 | `ISLET_DEMO_STAGE=1` | With demo mode, a plain gradient window covers the primary display behind the island and taskbar, so the glass and recordings have a clean background |
 
 Demo mode lives in `Window/IslandWindow.Demo.cs`. The images and videos in `assets/` were captured with it: start the app with `ISLET_DEMO=tour` and `ISLET_DEMO_STAGE=1`, then record the primary display (for example `ffmpeg -f gdigrab -framerate 30 -draw_mouse 0 -i desktop`).

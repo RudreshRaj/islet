@@ -181,7 +181,7 @@ internal sealed partial class IslandWindow : IDisposable
     private void ApplySettings(AppSettings settings)
     {
         if (Demo)
-            settings = settings with { AutoHide = false, GlassTaskbar = settings.GlassTaskbar && DemoMode != "tour" };
+            settings = settings with { AutoHide = false, GlassTaskbar = true };
         _settings = settings;
         Loc.Apply(settings.Language);
         _scene.GlassTint = settings.GlassTint;

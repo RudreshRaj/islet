@@ -11,10 +11,10 @@ Everything visual about Islet lives in [`assets/brand`](../assets/brand). The so
 | `islet-logo-dark.png` / `islet-logo-light.png` | Mark and wordmark, for dark and light backgrounds (the README picks one by theme) |
 | `islet-banner.png` | 1280 × 640: GitHub social preview and README header |
 | `islet-linkedin.png` | 1200 × 627: link preview size for LinkedIn and other social posts |
-| `source/logo.html`, `source/banner.html` | Layout sources for the logo and banners |
+| `source/logo.html`, `source/banner.html`, `source/outro.html` | Layout sources for the logo, banners and the video's title and closing cards |
 | `src/Islet.App/Assets/app.ico` | App, tray and package icon (16–256 px), packed from the mark |
 
-Screenshots are in [`assets/screenshots`](../assets/screenshots) and videos in [`assets/video`](../assets/video). `islet-tour-music.mp4` is the 1080p tour with an original ambient soundtrack, synthesised for this project and free to use, for social posts. They're captured from the demo mode (see [architecture.md](architecture.md#developer-switches)), so they never show personal data.
+Screenshots are in [`assets/screenshots`](../assets/screenshots) and videos in [`assets/video`](../assets/video). `islet-tour.mp4` is the 1080p tour: a title card, a glide into the island as it opens, every panel zoomed in, the HUDs, a glide down onto the glass taskbar, and a closing card with the repository link. `islet-tour-music.mp4` is the same cut with a quiet original ambient soundtrack, synthesised for this project and free to use. `islet-tour.gif` is the zoomed panel part, for the README. They're captured from the demo mode (see [architecture.md](architecture.md#developer-switches)), so they never show personal data.
 
 ## Regenerating
 
